@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.37823.30
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LTDT_demo", "LTDT_demo.csproj", "{055D724C-52A7-45FC-AD83-5227168B674E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{055D724C-52A7-45FC-AD83-5227168B674E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{055D724C-52A7-45FC-AD83-5227168B674E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{055D724C-52A7-45FC-AD83-5227168B674E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{055D724C-52A7-45FC-AD83-5227168B674E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D0173AAF-98F8-4144-89BF-7768C67C60C9}
+	EndGlobalSection
+EndGlobal
