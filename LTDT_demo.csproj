@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Canh.cs" />
+    <Compile Include="Dinh.cs" />
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -8,8 +8,14 @@ namespace LTDT_demo
 {
     public class Canh
     {
-        public string dinhDau { get; set; }
-        public string dinhCuoi { get; set; }
+        public Dinh dinhDau { get; set; }
+        public Dinh dinhCuoi { get; set; }
         public int trongSo { get; set; }
+        public Canh(Dinh dd, Dinh dc, int ts)
+        {
+            dinhDau = dd;
+            dinhCuoi = dc;
+            trongSo = ts;
+        }
     }
 }
