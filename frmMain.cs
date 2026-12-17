@@ -236,6 +236,8 @@ namespace LTDT_demo
             MessageBox.Show("Sửa thông tin thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         #endregion
+
+        #region veDoThi
         void tinhToanToaDoCacTram()
         {
             //Tìm tọa độ tâm và bán kính của pnlDoThi
@@ -250,61 +252,95 @@ namespace LTDT_demo
                 dsDinh[i].toaDo = new Point(x, y);
             }
         }
+        Point toaDoTrenDuongTron(int a, int b, int xM, int yM, int r)
+        {
+            double d = Math.Sqrt(Math.Pow((xM - a), 2) + Math.Pow((yM - b), 2));
+            double x = a + r * ((xM - a) / d);
+            double y = b + r * ((yM - b) / d);
+            Point ketQua = new Point((int)x, (int)y);
+            return ketQua;
+        }
+        Point toaDoGiuaDuongThang(int x, int y, int x_, int y_)
+        {
+            int a = (x + x_) / 2;
+            int b = (y + y_) / 2;
+            Point ketQua = new Point(a, b);
+            return ketQua;
+        }
 
         private void pnlDoThi_Paint(object sender, PaintEventArgs e)
         {
-            int duongKinhDinh = 24;
             if (soDinh < 1) return;
-            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; //Khử răng cưa
-            //Vẽ các hình tròn (các trạm)
-            using (Pen pen = new Pen(Color.CadetBlue, 2))
+            else if (cbbDiemNguon.SelectedIndex == -1)
             {
-                for (int i = 0; i < soDinh; i++)
-                {
-                    e.Graphics.DrawEllipse(pen, dsDinh[i].toaDo.X, dsDinh[i].toaDo.Y, duongKinhDinh, duongKinhDinh);
-                    e.Graphics.FillEllipse(Brushes.CadetBlue, dsDinh[i].toaDo.X, dsDinh[i].toaDo.Y, duongKinhDinh, duongKinhDinh);
-                }
+                MessageBox.Show("Chưa chọn trạm phát điện.", "Thông báo", MessageBoxButtons.OK);
+                return;
             }
-
-            //Vẽ các đường thẳng
-            //Vì toaDo.X, toaDo.Y là vị trí góc trên bên trái của hình chữ nhật, duongKinhDinh là chiều dài và chiều rộng của HCN
-            //Cho nên tâm thực sự của các đỉnh là toaDo.X + banKinhDinh và toaDo.Y + banKinhDinh
-            //DrawLine không vẽ dựa vào tọa độ góc trên bên trái như DrawEllipse mà nối thẳng vào đúng tọa độ (x, y)
-            //Trong đồ họa máy tính, trục X bình thường, trục Y hướng thẳng xuống dưới
-            using (Pen pen = new Pen(Color.LimeGreen, 3))
+            else if (cbbDiemDich.SelectedIndex == -1)
             {
-                pen.CustomEndCap = new System.Drawing.Drawing2D.AdjustableArrowCap(5, 5); //Thêm mũi tên vào cuối mỗi khi vẽ một đường thẳng
-                float banKinhDinh = duongKinhDinh / 2f;
-                Brush toNenPnl = new SolidBrush(Color.FromArgb(255, 192, 128));
+                MessageBox.Show("Chưa chọn trạm tiêu thụ.", "Thông báo", MessageBoxButtons.OK);
+                return;
+            }
+            string tenTramPD = cbbDiemNguon.Text;
+            string tenTramTT = cbbDiemDich.Text;
+            Graphics g = e.Graphics;
+            Font kieuChu = new Font("Tahoma", 9, FontStyle.Bold);
+            int d = 24;
+            int r = d / 2;
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; //Khử răng cưa
+            using (Pen butVe = new Pen(Color.Green, 4))
+            {
+                butVe.CustomEndCap = new System.Drawing.Drawing2D.AdjustableArrowCap(3, 3);
                 foreach (var canh in dsCanh)
                 {
-                    float tamXdd = canh.dinhDau.toaDo.X + banKinhDinh;
-                    float tamYdd = canh.dinhDau.toaDo.Y + banKinhDinh;
-                    float tamXdc = canh.dinhCuoi.toaDo.X + banKinhDinh;
-                    float tamYdc = canh.dinhCuoi.toaDo.Y + banKinhDinh;
-
-                    float qDNgang = tamXdc - tamXdd;
-                    float qDDoc = tamYdc - tamYdd;
-                    double kCHaiTam = Math.Sqrt(qDNgang * qDNgang + qDDoc * qDDoc);
-                    Point p1 = new Point((int)Math.Round(tamXdd + (qDNgang / kCHaiTam) * banKinhDinh), (int)Math.Round(tamYdd + (qDDoc / kCHaiTam) * banKinhDinh));
-                    Point p2 = new Point((int)Math.Round(tamXdc - (qDNgang / kCHaiTam) * banKinhDinh), (int)Math.Round(tamYdc - (qDDoc / kCHaiTam) * banKinhDinh));
-                    e.Graphics.DrawLine(pen, p1, p2);
-
-                    //Viết số lên các cạnh
-                    float tamXDT = (p1.X + p2.X) / 2f;
-                    float tamYDT = (p1.Y + p2.Y) / 2f;
-                    SizeF coChu = e.Graphics.MeasureString(canh.trongSo.ToString(), new Font("Tahoma", 9, FontStyle.Bold));
-                    RectangleF khungChu = new RectangleF(tamXDT - coChu.Width / 2f, tamYDT - coChu.Height / 2f, coChu.Width, coChu.Height);
-
-                    e.Graphics.FillRectangle(toNenPnl, khungChu);
-                    e.Graphics.DrawString(canh.trongSo.ToString(), new Font("Tahoma", 9, FontStyle.Bold), Brushes.LimeGreen, khungChu.Location);
-
-                    //Viết tên trạm vào giữa hình tròn
-                    e.Graphics.DrawString(canh.dinhDau.tenDinh, pnlDoThi.Font, Brushes.White, tamXdd - banKinhDinh, tamYdd - banKinhDinh);
-                    e.Graphics.DrawString(canh.dinhCuoi.tenDinh, pnlDoThi.Font, Brushes.White, tamXdc - banKinhDinh, tamYdc - banKinhDinh);
+                    Point diemDau = new Point(canh.dinhDau.toaDo.X, canh.dinhDau.toaDo.Y);
+                    Point diemGiao = toaDoTrenDuongTron(canh.dinhCuoi.toaDo.X,
+                        canh.dinhCuoi.toaDo.Y,
+                        canh.dinhDau.toaDo.X,
+                        canh.dinhDau.toaDo.Y,
+                        r
+                        );
+                    g.DrawLine(butVe, diemDau, diemGiao);
+                }
+            }
+            //Vẽ các hình tròn (các trạm)
+            using (SolidBrush coVe = new SolidBrush(Color.DimGray))
+            {
+                foreach (var dinh in dsDinh)
+                {
+                    coVe.Color = Color.DimGray;
+                    if (dinh.tenDinh == tenTramPD) coVe.Color = Color.DarkViolet;
+                    else if (dinh.tenDinh == tenTramTT) coVe.Color = Color.Goldenrod;
+                    g.FillEllipse(coVe, dinh.toaDo.X - r, dinh.toaDo.Y - r, d, d);
+                    coVe.Color = Color.White;
+                    g.DrawString(dinh.tenDinh, kieuChu, coVe,
+                        dinh.toaDo.X - r / 2,
+                        dinh.toaDo.Y - r / 2
+                        );
+                }
+            }
+            using (SolidBrush coVe = new SolidBrush(Color.Blue))
+            {
+                int dai = r + 5;
+                int rong = dai + 3;
+                foreach (var canh in dsCanh)
+                {
+                    coVe.Color = pnlDoThi.BackColor;
+                    Point diemGiua = toaDoGiuaDuongThang(canh.dinhDau.toaDo.X,
+                        canh.dinhDau.toaDo.Y,
+                        canh.dinhCuoi.toaDo.X,
+                        canh.dinhCuoi.toaDo.Y
+                        );
+                    g.FillRectangle(coVe, diemGiua.X - rong / 2, diemGiua.Y - dai / 2, rong, dai);
+                    coVe.Color = Color.Blue;
+                    g.DrawString(canh.trongSo.ToString(), kieuChu, coVe,
+                        diemGiua.X - rong / 4,
+                        diemGiua.Y - dai / 4
+                        );
                 }
             }
         }
+        #endregion
 
         private void btnTinhDuongDI_Click(object sender, EventArgs e)
         {
@@ -313,7 +349,24 @@ namespace LTDT_demo
 
         private void btnXoaDuLieu_Click(object sender, EventArgs e)
         {
-
+            if (dsDinh.Count == 0)
+            {
+                MessageBox.Show("Chưa có dữ liệu để xóa.", "Thông báo", MessageBoxButtons.OK);
+                return;
+            }
+            DialogResult dr = MessageBox.Show("Bạn có chắc muốn xóa tất cả dữ liệu?", "Cảnh báo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (dr == DialogResult.No) return;
+            dsDinh.Clear();
+            dsCanh.Clear();
+            soDinh = 0;
+            CapNhapCbb();
+            TaiDuLieuDGV();
+            lbSoDinhHienCo.Text = dsDinh.Count.ToString();
+            txtBoxTenDinh.Text = "";
+            nUDChiPhi.Value = 0;
+            pnlDoThi.Invalidate();
+            MessageBox.Show("Đã xóa thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            txtBoxTenDinh.Focus();
         }
 
         private void btnVeDoThi_Click(object sender, EventArgs e)

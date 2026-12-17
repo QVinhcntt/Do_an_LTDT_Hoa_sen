@@ -43,6 +43,9 @@ namespace LTDT_demo
             this.nạpDữLiệuMẫuToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlNhapLieu = new System.Windows.Forms.Panel();
             this.dgvDSCanh = new System.Windows.Forms.DataGridView();
+            this.TramDau = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TramCuoi = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ChiPhi = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.grBoxCanh = new System.Windows.Forms.GroupBox();
             this.cbbDinhCuoi = new System.Windows.Forms.ComboBox();
             this.cbbDinhDau = new System.Windows.Forms.ComboBox();
@@ -78,9 +81,6 @@ namespace LTDT_demo
             this.btnVeDoThi = new System.Windows.Forms.Button();
             this.btnXoaDuLieu = new System.Windows.Forms.Button();
             this.btnTinhDuongDI = new System.Windows.Forms.Button();
-            this.TramDau = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TramCuoi = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ChiPhi = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.menuStrip1.SuspendLayout();
             this.pnlNhapLieu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDSCanh)).BeginInit();
@@ -225,6 +225,33 @@ namespace LTDT_demo
             this.dgvDSCanh.RowTemplate.Height = 24;
             this.dgvDSCanh.Size = new System.Drawing.Size(374, 238);
             this.dgvDSCanh.TabIndex = 2;
+            // 
+            // TramDau
+            // 
+            this.TramDau.DataPropertyName = "_tramDau";
+            this.TramDau.HeaderText = "Trạm đầu";
+            this.TramDau.MinimumWidth = 6;
+            this.TramDau.Name = "TramDau";
+            this.TramDau.ReadOnly = true;
+            this.TramDau.Width = 125;
+            // 
+            // TramCuoi
+            // 
+            this.TramCuoi.DataPropertyName = "_tramCuoi";
+            this.TramCuoi.HeaderText = "Trạm cuối";
+            this.TramCuoi.MinimumWidth = 6;
+            this.TramCuoi.Name = "TramCuoi";
+            this.TramCuoi.ReadOnly = true;
+            this.TramCuoi.Width = 125;
+            // 
+            // ChiPhi
+            // 
+            this.ChiPhi.DataPropertyName = "_chiPhi";
+            this.ChiPhi.HeaderText = "Chi phí";
+            this.ChiPhi.MinimumWidth = 6;
+            this.ChiPhi.Name = "ChiPhi";
+            this.ChiPhi.ReadOnly = true;
+            this.ChiPhi.Width = 71;
             // 
             // grBoxCanh
             // 
@@ -476,7 +503,7 @@ namespace LTDT_demo
             // 
             // pnlDoThi
             // 
-            this.pnlDoThi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
+            this.pnlDoThi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.pnlDoThi.Location = new System.Drawing.Point(399, 43);
             this.pnlDoThi.Name = "pnlDoThi";
             this.pnlDoThi.Size = new System.Drawing.Size(747, 475);
@@ -601,33 +628,6 @@ namespace LTDT_demo
             this.btnTinhDuongDI.Text = "Tính đường đi";
             this.btnTinhDuongDI.UseVisualStyleBackColor = true;
             this.btnTinhDuongDI.Click += new System.EventHandler(this.btnTinhDuongDI_Click);
-            // 
-            // TramDau
-            // 
-            this.TramDau.DataPropertyName = "_tramDau";
-            this.TramDau.HeaderText = "Trạm đầu";
-            this.TramDau.MinimumWidth = 6;
-            this.TramDau.Name = "TramDau";
-            this.TramDau.ReadOnly = true;
-            this.TramDau.Width = 125;
-            // 
-            // TramCuoi
-            // 
-            this.TramCuoi.DataPropertyName = "_tramCuoi";
-            this.TramCuoi.HeaderText = "Trạm cuối";
-            this.TramCuoi.MinimumWidth = 6;
-            this.TramCuoi.Name = "TramCuoi";
-            this.TramCuoi.ReadOnly = true;
-            this.TramCuoi.Width = 125;
-            // 
-            // ChiPhi
-            // 
-            this.ChiPhi.DataPropertyName = "_chiPhi";
-            this.ChiPhi.HeaderText = "Chi phí";
-            this.ChiPhi.MinimumWidth = 6;
-            this.ChiPhi.Name = "ChiPhi";
-            this.ChiPhi.ReadOnly = true;
-            this.ChiPhi.Width = 71;
             // 
             // frmMain
             // 
