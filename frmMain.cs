@@ -240,10 +240,10 @@ namespace LTDT_demo
         #region veDoThi
         void tinhToanToaDoCacTram()
         {
-            //Tìm tọa độ tâm và bán kính của pnlDoThi
+            // Tìm tọa độ tâm và bán kính của pnlDoThi
             int tamX = pnlDoThi.Width / 2;
             int tamY = pnlDoThi.Height / 2;
-            int banKinh = Math.Min(tamX, tamY) - 50;
+            int banKinh = Math.Max(20, Math.Min(tamX, tamY) - 50);
             for (int i = 0; i < soDinh; i++)
             {
                 double goc = 2 * Math.PI * i / soDinh;
@@ -254,98 +254,179 @@ namespace LTDT_demo
         }
         Point toaDoTrenDuongTron(int a, int b, int xM, int yM, int r)
         {
-            double d = Math.Sqrt(Math.Pow((xM - a), 2) + Math.Pow((yM - b), 2));
-            double x = a + r * ((xM - a) / d);
-            double y = b + r * ((yM - b) / d);
-            Point ketQua = new Point((int)x, (int)y);
-            return ketQua;
+            double dx = xM - a;
+            double dy = yM - b;
+            double d = Math.Sqrt(dx * dx + dy * dy);
+            if (d < 1e-6) return new Point(a, b);
+            double x = a + r * (dx / d);
+            double y = b + r * (dy / d);
+            if (double.IsNaN(x) || double.IsInfinity(x) || double.IsNaN(y) || double.IsInfinity(y))
+                return new Point(a, b);
+            x = Math.Max(-100000, Math.Min(100000, x));
+            y = Math.Max(-100000, Math.Min(100000, y));
+            return new Point((int)x, (int)y);
         }
         Point toaDoGiuaDuongThang(int x, int y, int x_, int y_)
         {
             int a = (x + x_) / 2;
             int b = (y + y_) / 2;
-            Point ketQua = new Point(a, b);
-            return ketQua;
+            return new Point(a, b);
         }
 
         private void pnlDoThi_Paint(object sender, PaintEventArgs e)
         {
-            if (soDinh < 1) return;
-            else if (cbbDiemNguon.SelectedIndex == -1)
-            {
-                MessageBox.Show("Chưa chọn trạm phát điện.", "Thông báo", MessageBoxButtons.OK);
-                return;
-            }
-            else if (cbbDiemDich.SelectedIndex == -1)
-            {
-                MessageBox.Show("Chưa chọn trạm tiêu thụ.", "Thông báo", MessageBoxButtons.OK);
-                return;
-            }
+            if (soDinh < 1 || dsDinh == null || dsDinh.Count == 0) return;
+            if (cbbDiemNguon.SelectedIndex == -1 || cbbDiemDich.SelectedIndex == -1) return;
+
             string tenTramPD = cbbDiemNguon.Text;
             string tenTramTT = cbbDiemDich.Text;
             Graphics g = e.Graphics;
-            Font kieuChu = new Font("Tahoma", 9, FontStyle.Bold);
             int d = 24;
             int r = d / 2;
-            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; //Khử răng cưa
-            using (Pen butVe = new Pen(Color.Green, 4))
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+
+            using (Font kieuChu = new Font("Tahoma", 9, FontStyle.Bold))
             {
-                butVe.CustomEndCap = new System.Drawing.Drawing2D.AdjustableArrowCap(3, 3);
-                foreach (var canh in dsCanh)
+                using (Pen butVe = new Pen(Color.Green, 3))
                 {
-                    Point diemDau = new Point(canh.dinhDau.toaDo.X, canh.dinhDau.toaDo.Y);
-                    Point diemGiao = toaDoTrenDuongTron(canh.dinhCuoi.toaDo.X,
-                        canh.dinhCuoi.toaDo.Y,
-                        canh.dinhDau.toaDo.X,
-                        canh.dinhDau.toaDo.Y,
-                        r
-                        );
-                    g.DrawLine(butVe, diemDau, diemGiao);
+                    try
+                    {
+                        butVe.CustomEndCap = new System.Drawing.Drawing2D.AdjustableArrowCap(3, 3);
+                    }
+                    catch
+                    {
+                        butVe.CustomEndCap = null;
+                    }
+
+                    if (dsCanh != null)
+                    {
+                        foreach (var canh in dsCanh)
+                        {
+                            if (canh?.dinhDau == null || canh?.dinhCuoi == null) continue;
+
+                            Point diemDau = canh.dinhDau.toaDo;
+                            Point diemCuoi = canh.dinhCuoi.toaDo;
+                            double khoangCach = Math.Sqrt(
+                                Math.Pow(diemCuoi.X - diemDau.X, 2) +
+                                Math.Pow(diemCuoi.Y - diemDau.Y, 2)
+                            );
+                            if (khoangCach <= r + 2) continue;
+
+                            Point diemGiao = toaDoTrenDuongTron(
+                                diemCuoi.X, diemCuoi.Y,
+                                diemDau.X, diemDau.Y,
+                                r
+                            );
+
+                            try
+                            {
+                                g.DrawLine(butVe, diemDau, diemGiao);
+                            }
+                            catch (OverflowException)
+                            {
+                                // Bỏ qua nét lỗi tọa độ để không văng app
+                            }
+                            catch (ArgumentException)
+                            {
+                                var capCu = butVe.CustomEndCap;
+                                butVe.CustomEndCap = null;
+                                try { g.DrawLine(butVe, diemDau, diemGiao); }
+                                catch { }
+                                butVe.CustomEndCap = capCu;
+                            }
+                        }
+                    }
                 }
-            }
-            //Vẽ các hình tròn (các trạm)
-            using (SolidBrush coVe = new SolidBrush(Color.DimGray))
-            {
-                foreach (var dinh in dsDinh)
+
+                // Vẽ các hình tròn (các trạm)
+                using (SolidBrush coVe = new SolidBrush(Color.DimGray))
                 {
-                    coVe.Color = Color.DimGray;
-                    if (dinh.tenDinh == tenTramPD) coVe.Color = Color.DarkViolet;
-                    else if (dinh.tenDinh == tenTramTT) coVe.Color = Color.Goldenrod;
-                    g.FillEllipse(coVe, dinh.toaDo.X - r, dinh.toaDo.Y - r, d, d);
-                    coVe.Color = Color.White;
-                    g.DrawString(dinh.tenDinh, kieuChu, coVe,
-                        dinh.toaDo.X - r / 2,
-                        dinh.toaDo.Y - r / 2
+                    foreach (var dinh in dsDinh)
+                    {
+                        if (dinh == null) continue;
+                        coVe.Color = Color.DimGray;
+                        if (dinh.tenDinh == tenTramPD) coVe.Color = Color.DarkViolet;
+                        else if (dinh.tenDinh == tenTramTT) coVe.Color = Color.Goldenrod;
+                        g.FillEllipse(coVe, dinh.toaDo.X - r, dinh.toaDo.Y - r, d, d);
+                        coVe.Color = Color.White;
+                        g.DrawString(dinh.tenDinh, kieuChu, coVe,
+                            dinh.toaDo.X - r / 2,
+                            dinh.toaDo.Y - r / 2
                         );
+                    }
                 }
-            }
-            using (SolidBrush coVe = new SolidBrush(Color.Blue))
-            {
-                int dai = r + 5;
-                int rong = dai + 3;
-                foreach (var canh in dsCanh)
+
+                // Vẽ nhãn trọng số
+                using (SolidBrush coVe = new SolidBrush(Color.Blue))
                 {
-                    coVe.Color = pnlDoThi.BackColor;
-                    Point diemGiua = toaDoGiuaDuongThang(canh.dinhDau.toaDo.X,
-                        canh.dinhDau.toaDo.Y,
-                        canh.dinhCuoi.toaDo.X,
-                        canh.dinhCuoi.toaDo.Y
-                        );
-                    g.FillRectangle(coVe, diemGiua.X - rong / 2, diemGiua.Y - dai / 2, rong, dai);
-                    coVe.Color = Color.Blue;
-                    g.DrawString(canh.trongSo.ToString(), kieuChu, coVe,
-                        diemGiua.X - rong / 4,
-                        diemGiua.Y - dai / 4
-                        );
+                    int dai = r + 5;
+                    int rong = dai + 3;
+                    if (dsCanh != null)
+                    {
+                        foreach (var canh in dsCanh)
+                        {
+                            if (canh?.dinhDau == null || canh?.dinhCuoi == null) continue;
+                            Point diemGiua = toaDoGiuaDuongThang(
+                                canh.dinhDau.toaDo.X, canh.dinhDau.toaDo.Y,
+                                canh.dinhCuoi.toaDo.X, canh.dinhCuoi.toaDo.Y
+                            );
+                            coVe.Color = pnlDoThi.BackColor;
+                            g.FillRectangle(coVe, diemGiua.X - rong / 2, diemGiua.Y - dai / 2, rong, dai);
+                            coVe.Color = Color.Blue;
+                            g.DrawString(canh.trongSo.ToString(), kieuChu, coVe,
+                                diemGiua.X - rong / 4,
+                                diemGiua.Y - dai / 4
+                            );
+                        }
+                    }
                 }
             }
         }
         #endregion
 
         private void btnTinhDuongDI_Click(object sender, EventArgs e)
-        {
+{
+    if (cbbDiemNguon.SelectedIndex == -1)
+    {
+        MessageBox.Show("Chưa chọn trạm phát điện.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        cbbDiemNguon.Focus();
+        return;
+    }
 
-        }
+    if (cbbDiemDich.SelectedIndex == -1)
+    {
+        MessageBox.Show("Chưa chọn trạm tiêu thụ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        cbbDiemDich.Focus();
+        return;
+    }
+
+    string nguon = cbbDiemNguon.Text;
+    string dich = cbbDiemDich.Text;
+
+    var kq = FordBellmanSolver.TinhDuongDiNganNhat(dsDinh, dsCanh, nguon);
+
+    if (kq.CoChuTrinhAm)
+    {
+        MessageBox.Show(kq.ThongBao, "Cảnh báo chu trình âm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        return;
+    }
+
+    var duongDi = kq.LayDuongDi(nguon, dich);
+    if (duongDi.Count == 0)
+    {
+        MessageBox.Show($"Không tìm thấy đường đi từ {nguon} đến {dich}.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        return;
+    }
+
+    int tongChiPhi = kq.ChiPhi[dich];
+    string loTrinh = string.Join(" -> ", duongDi);
+
+    MessageBox.Show(
+        $"Lộ trình tối ưu: {loTrinh}\nTổng chi phí: {tongChiPhi}",
+        "Kết quả Ford-Bellman",
+        MessageBoxButtons.OK,
+        MessageBoxIcon.Information);
+}
 
         private void btnXoaDuLieu_Click(object sender, EventArgs e)
         {
