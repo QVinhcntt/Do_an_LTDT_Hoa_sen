@@ -198,6 +198,7 @@ namespace LTDT_demo
             this.nạpDữLiệuMẫuToolStripMenuItem.Name = "nạpDữLiệuMẫuToolStripMenuItem";
             this.nạpDữLiệuMẫuToolStripMenuItem.Size = new System.Drawing.Size(180, 29);
             this.nạpDữLiệuMẫuToolStripMenuItem.Text = "Nạp dữ liệu mẫu";
+            this.nạpDữLiệuMẫuToolStripMenuItem.Click += new System.EventHandler(this.nạpDữLiệuMẫuToolStripMenuItem_Click);
             // 
             // pnlNhapLieu
             // 

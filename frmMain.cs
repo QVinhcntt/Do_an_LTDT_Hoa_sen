@@ -55,7 +55,7 @@ namespace LTDT_demo
         #endregion
         private void tsmiLuuFile_Click(object sender, EventArgs e)
         {
-            
+
         }
         #region chucNangCauHinh
         private void btnThemDinh_Click(object sender, EventArgs e)
@@ -166,7 +166,7 @@ namespace LTDT_demo
             }
             Dinh dinh1 = dsDinh.FirstOrDefault(d => d.tenDinh == cbbDinhDau.Text);
             Dinh dinh2 = dsDinh.FirstOrDefault(d => d.tenDinh == cbbDinhCuoi.Text);
-            Canh canhMoi = new Canh(dinh1, dinh2, Convert.ToInt32(nUDChiPhi.Value) );
+            Canh canhMoi = new Canh(dinh1, dinh2, Convert.ToInt32(nUDChiPhi.Value));
             dsCanh.Add(canhMoi);
             TaiDuLieuDGV();
             MessageBox.Show("Thêm thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -430,7 +430,7 @@ namespace LTDT_demo
             txtBoxDuongDi.Text = loTrinh;
             txtBoxTongChiPhi.Text = tongChiPhi.ToString();
         }
-        
+
 
         private void btnXoaDuLieu_Click(object sender, EventArgs e)
         {
@@ -456,6 +456,39 @@ namespace LTDT_demo
 
         private void btnVeDoThi_Click(object sender, EventArgs e)
         {
+            tinhToanToaDoCacTram();
+            pnlDoThi.Invalidate();
+        }
+
+        private void nạpDữLiệuMẫuToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            dsDinh.Clear();
+            dsCanh.Clear();
+
+            var a = new Dinh { tenDinh = "A" };
+            var b = new Dinh { tenDinh = "B" };
+            var c = new Dinh { tenDinh = "C" };
+            var d = new Dinh { tenDinh = "D" };
+
+            dsDinh.AddRange(new[] { a, b, c, d });
+            soDinh = dsDinh.Count;
+
+            dsCanh.Add(new Canh(a, b, 4));
+            dsCanh.Add(new Canh(a, c, 2));
+            dsCanh.Add(new Canh(c, b, 1));
+            dsCanh.Add(new Canh(b, d, 5));
+            dsCanh.Add(new Canh(c, d, 8));
+
+            CapNhapCbb();
+            TaiDuLieuDGV();
+            lbSoDinhHienCo.Text = soDinh.ToString();
+
+            cbbDiemNguon.SelectedIndex = 0;
+            cbbDiemDich.SelectedIndex = dsDinh.Count - 1;
+
+            txtBoxDuongDi.Clear();
+            txtBoxTongChiPhi.Clear();
+
             tinhToanToaDoCacTram();
             pnlDoThi.Invalidate();
         }
