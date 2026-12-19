@@ -492,5 +492,31 @@ namespace LTDT_demo
             tinhToanToaDoCacTram();
             pnlDoThi.Invalidate();
         }
+
+        private void thoátToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void hướngDẫnSửDụngToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string noiDung =
+        "1. Nạp dữ liệu mẫu hoặc thêm trạm & tuyến điện.\n" +
+        "2. Bấm Vẽ đồ thị để xem các trạm và trọng số.\n" +
+        "3. Chọn Trạm phát điện và Trạm tiêu thụ.\n" +
+        "4. Bấm Tính để xem lộ trình và tổng chi phí.";
+
+            MessageBox.Show(noiDung, "Hướng dẫn sử dụng", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void giớiThiệuThuậtToánFordBellmanToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string noiDung =
+        "Thuật toán Ford-Bellman tìm đường đi ngắn nhất từ một đỉnh nguồn tới các đỉnh còn lại " +
+        "(hỗ trợ trọng số âm và phát hiện chu trình âm).\n\n" +
+        "Độ phức tạp thời gian: O(V * E).";
+
+            MessageBox.Show(noiDung, "Giới thiệu thuật toán Ford-Bellman", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

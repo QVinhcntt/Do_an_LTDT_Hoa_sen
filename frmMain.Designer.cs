@@ -163,6 +163,7 @@ namespace LTDT_demo
             | System.Windows.Forms.Keys.T)));
             this.thoátToolStripMenuItem.Size = new System.Drawing.Size(315, 34);
             this.thoátToolStripMenuItem.Text = "Thoát";
+            this.thoátToolStripMenuItem.Click += new System.EventHandler(this.thoátToolStripMenuItem_Click);
             // 
             // trợGiúpToolStripMenuItem
             // 
@@ -182,6 +183,7 @@ namespace LTDT_demo
             | System.Windows.Forms.Keys.H)));
             this.hướngDẫnSửDụngToolStripMenuItem.Size = new System.Drawing.Size(484, 34);
             this.hướngDẫnSửDụngToolStripMenuItem.Text = "Hướng dẫn sử dụng";
+            this.hướngDẫnSửDụngToolStripMenuItem.Click += new System.EventHandler(this.hướngDẫnSửDụngToolStripMenuItem_Click);
             // 
             // giớiThiệuThuậtToánFordBellmanToolStripMenuItem
             // 
@@ -191,6 +193,7 @@ namespace LTDT_demo
             | System.Windows.Forms.Keys.G)));
             this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Size = new System.Drawing.Size(484, 34);
             this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Text = "Giới thiệu thuật toán Ford-Bellman";
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Click += new System.EventHandler(this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem_Click);
             // 
             // nạpDữLiệuMẫuToolStripMenuItem
             // 
