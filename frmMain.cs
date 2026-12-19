@@ -385,48 +385,52 @@ namespace LTDT_demo
         #endregion
 
         private void btnTinhDuongDI_Click(object sender, EventArgs e)
-{
-    if (cbbDiemNguon.SelectedIndex == -1)
-    {
-        MessageBox.Show("Chưa chọn trạm phát điện.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        cbbDiemNguon.Focus();
-        return;
-    }
+        {
+            if (cbbDiemNguon.SelectedIndex == -1)
+            {
+                MessageBox.Show("Chưa chọn trạm phát điện.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cbbDiemNguon.Focus();
+                return;
+            }
 
-    if (cbbDiemDich.SelectedIndex == -1)
-    {
-        MessageBox.Show("Chưa chọn trạm tiêu thụ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        cbbDiemDich.Focus();
-        return;
-    }
+            if (cbbDiemDich.SelectedIndex == -1)
+            {
+                MessageBox.Show("Chưa chọn trạm tiêu thụ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cbbDiemDich.Focus();
+                return;
+            }
 
-    string nguon = cbbDiemNguon.Text;
-    string dich = cbbDiemDich.Text;
+            string nguon = cbbDiemNguon.Text;
+            string dich = cbbDiemDich.Text;
 
-    var kq = FordBellmanSolver.TinhDuongDiNganNhat(dsDinh, dsCanh, nguon);
+            var kq = FordBellmanSolver.TinhDuongDiNganNhat(dsDinh, dsCanh, nguon);
 
-    if (kq.CoChuTrinhAm)
-    {
-        MessageBox.Show(kq.ThongBao, "Cảnh báo chu trình âm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        return;
-    }
+            if (kq.CoChuTrinhAm)
+            {
+                MessageBox.Show(kq.ThongBao, "Cảnh báo chu trình âm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-    var duongDi = kq.LayDuongDi(nguon, dich);
-    if (duongDi.Count == 0)
-    {
-        MessageBox.Show($"Không tìm thấy đường đi từ {nguon} đến {dich}.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        return;
-    }
+            var duongDi = kq.LayDuongDi(nguon, dich);
+            if (duongDi.Count == 0)
+            {
+                MessageBox.Show($"Không tìm thấy đường đi từ {nguon} đến {dich}.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
-    int tongChiPhi = kq.ChiPhi[dich];
-    string loTrinh = string.Join(" -> ", duongDi);
+            int tongChiPhi = kq.ChiPhi[dich];
+            string loTrinh = string.Join(" -> ", duongDi);
 
-    MessageBox.Show(
-        $"Lộ trình tối ưu: {loTrinh}\nTổng chi phí: {tongChiPhi}",
-        "Kết quả Ford-Bellman",
-        MessageBoxButtons.OK,
-        MessageBoxIcon.Information);
-}
+            MessageBox.Show(
+                $"Lộ trình tối ưu: {loTrinh}\nTổng chi phí: {tongChiPhi}",
+                "Kết quả Ford-Bellman",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
+            txtBoxDuongDi.Text = loTrinh;
+            txtBoxTongChiPhi.Text = tongChiPhi.ToString();
+        }
+        
 
         private void btnXoaDuLieu_Click(object sender, EventArgs e)
         {
