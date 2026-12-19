@@ -19,6 +19,7 @@ namespace LTDT_demo
         int soDinh;
         List<Dinh> dsDinh = new List<Dinh>();
         List<Canh> dsCanh = new List<Canh>();
+        List<BuocFordBellman> lichSu = new List<BuocFordBellman>();
         #region taiDuLieu
         private void frmMain_Load(object sender, EventArgs e)
         {
@@ -404,6 +405,7 @@ namespace LTDT_demo
             string dich = cbbDiemDich.Text;
 
             var kq = FordBellmanSolver.TinhDuongDiNganNhat(dsDinh, dsCanh, nguon);
+            lichSu = kq.LichSu;
 
             if (kq.CoChuTrinhAm)
             {
@@ -443,6 +445,7 @@ namespace LTDT_demo
             if (dr == DialogResult.No) return;
             dsDinh.Clear();
             dsCanh.Clear();
+            lichSu.Clear();
             soDinh = 0;
             CapNhapCbb();
             TaiDuLieuDGV();
@@ -464,6 +467,7 @@ namespace LTDT_demo
         {
             dsDinh.Clear();
             dsCanh.Clear();
+            lichSu.Clear();
 
             var a = new Dinh { tenDinh = "A" };
             var b = new Dinh { tenDinh = "B" };
@@ -517,6 +521,26 @@ namespace LTDT_demo
         "Độ phức tạp thời gian: O(V * E).";
 
             MessageBox.Show(noiDung, "Giới thiệu thuật toán Ford-Bellman", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void btnXemKQChiTiet_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtBoxDuongDi.Text))
+            {
+                MessageBox.Show("Chưa có kết quả để xem chi tiết.", "Thông báo");
+                return;
+            }
+
+            if (lichSu == null || lichSu.Count == 0)
+            {
+                MessageBox.Show("Chưa có dữ liệu lịch sử các bước lặp.", "Thông báo");
+                return;
+            }
+
+            var tenCacDinh = dsDinh.Select(d => d.tenDinh).ToList(); // đổi theo thuộc tính thực tế của đỉnh
+            var frm = new frmKetQua(cbbDiemNguon.Text, cbbDiemDich.Text, tenCacDinh, lichSu);
+            frm.StartPosition = FormStartPosition.CenterParent;
+            frm.ShowDialog(this);
         }
     }
 }

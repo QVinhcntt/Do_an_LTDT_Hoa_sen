@@ -10,6 +10,7 @@ namespace LTDT_demo
         public string ThongBao { get; set; }
         public Dictionary<string, int> ChiPhi { get; set; } = new Dictionary<string, int>();
         public Dictionary<string, string> TruocDo { get; set; } = new Dictionary<string, string>();
+        public List<BuocFordBellman> LichSu { get; set; } = new List<BuocFordBellman>();
 
         public List<string> LayDuongDi(string dinhNguon, string dinhDich)
         {
@@ -71,6 +72,7 @@ namespace LTDT_demo
                 parent[ten] = null;
             }
             dist[tenDinhNguon] = 0;
+            ketQua.LichSu.Add(TaoBuoc(0, tenHopLe, dist, parent, VO_CUC));
 
             int soDinh = tenHopLe.Count;
 
@@ -96,6 +98,7 @@ namespace LTDT_demo
                     }
                 }
 
+                ketQua.LichSu.Add(TaoBuoc(i + 1, tenHopLe, dist, parent, VO_CUC));
                 if (!coThayDoi) break;
             }
 
@@ -123,6 +126,28 @@ namespace LTDT_demo
             ketQua.ChiPhi = dist;
             ketQua.TruocDo = parent;
             return ketQua;
+        }
+
+        private static BuocFordBellman TaoBuoc(
+            int buocK,
+            List<string> dsTen,
+            Dictionary<string, int> dist,
+            Dictionary<string, string> parent,
+            int voCuc)
+        {
+            var buoc = new BuocFordBellman
+            {
+                BuocK = buocK,
+                TrangThai = new Dictionary<string, (int?, string)>()
+            };
+
+            foreach (var ten in dsTen)
+            {
+                int? cp = dist[ten] == voCuc ? (int?)null : dist[ten];
+                buoc.TrangThai[ten] = (cp, parent[ten]);
+            }
+
+            return buoc;
         }
     }
 }
