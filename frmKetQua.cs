@@ -16,6 +16,14 @@ namespace LTDT_demo
         {
             InitializeComponent();
         }
+        private void frmKetQua_Load(object sender, EventArgs e)
+        {
+            dgvBangBuoc.RowHeadersVisible = false;
+            dgvBangBuoc.ColumnHeadersDefaultCellStyle.Font = new Font("Tahoma", 9, FontStyle.Bold);
+            dgvBangBuoc.DefaultCellStyle.Font = new Font("Tahoma", 9, FontStyle.Regular);
+            dgvBangBuoc.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvBangBuoc.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+        }
 
         public frmKetQua(string nguon, string dich, List<string> tenCacDinh, List<BuocFordBellman> lichSu)
         {

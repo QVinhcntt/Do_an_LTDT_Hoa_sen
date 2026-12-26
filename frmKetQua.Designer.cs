@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmKetQua));
             this.dgvBangBuoc = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBangBuoc)).BeginInit();
             this.SuspendLayout();
@@ -37,20 +38,24 @@
             this.dgvBangBuoc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvBangBuoc.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvBangBuoc.Location = new System.Drawing.Point(0, 0);
+            this.dgvBangBuoc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvBangBuoc.Name = "dgvBangBuoc";
             this.dgvBangBuoc.RowHeadersWidth = 62;
             this.dgvBangBuoc.RowTemplate.Height = 28;
-            this.dgvBangBuoc.Size = new System.Drawing.Size(800, 450);
+            this.dgvBangBuoc.Size = new System.Drawing.Size(711, 360);
             this.dgvBangBuoc.TabIndex = 0;
             // 
             // frmKetQua
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(711, 360);
             this.Controls.Add(this.dgvBangBuoc);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "frmKetQua";
             this.Text = "frmKetQua";
+            this.Load += new System.EventHandler(this.frmKetQua_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvBangBuoc)).EndInit();
             this.ResumeLayout(false);
 

@@ -31,6 +31,16 @@ namespace LTDT_demo
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+            this.càiĐặtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.chếĐộMànHìnhToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.mởFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiLuuFile = new System.Windows.Forms.ToolStripMenuItem();
+            this.xuấtFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.thoátToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.trợGiúpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.hướngDẫnSửDụngToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.nạpDữLiệuMẫuToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlNhapLieu = new System.Windows.Forms.Panel();
             this.dgvDSCanh = new System.Windows.Forms.DataGridView();
             this.TramDau = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -71,16 +81,6 @@ namespace LTDT_demo
             this.btnVeDoThi = new System.Windows.Forms.Button();
             this.btnXoaDuLieu = new System.Windows.Forms.Button();
             this.btnTinhDuongDI = new System.Windows.Forms.Button();
-            this.càiĐặtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.chếĐộMànHìnhToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.mởFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tsmiLuuFile = new System.Windows.Forms.ToolStripMenuItem();
-            this.xuấtFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.thoátToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.trợGiúpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.hướngDẫnSửDụngToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.nạpDữLiệuMẫuToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.pnlNhapLieu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDSCanh)).BeginInit();
@@ -94,7 +94,6 @@ namespace LTDT_demo
             // 
             // menuStrip1
             // 
-            this.menuStrip1.GripMargin = new System.Windows.Forms.Padding(2, 2, 0, 2);
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.càiĐặtToolStripMenuItem,
@@ -102,10 +101,105 @@ namespace LTDT_demo
             this.nạpDữLiệuMẫuToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(7, 2, 0, 2);
-            this.menuStrip1.Size = new System.Drawing.Size(1390, 36);
+            this.menuStrip1.Size = new System.Drawing.Size(1158, 28);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
+            // 
+            // càiĐặtToolStripMenuItem
+            // 
+            this.càiĐặtToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.chếĐộMànHìnhToolStripMenuItem,
+            this.mởFileToolStripMenuItem,
+            this.tsmiLuuFile,
+            this.xuấtFileToolStripMenuItem,
+            this.thoátToolStripMenuItem});
+            this.càiĐặtToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.wrench;
+            this.càiĐặtToolStripMenuItem.Name = "càiĐặtToolStripMenuItem";
+            this.càiĐặtToolStripMenuItem.Size = new System.Drawing.Size(90, 24);
+            this.càiĐặtToolStripMenuItem.Text = "Cài đặt";
+            // 
+            // chếĐộMànHìnhToolStripMenuItem
+            // 
+            this.chếĐộMànHìnhToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.add;
+            this.chếĐộMànHìnhToolStripMenuItem.Name = "chếĐộMànHìnhToolStripMenuItem";
+            this.chếĐộMànHìnhToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+            | System.Windows.Forms.Keys.T)));
+            this.chếĐộMànHìnhToolStripMenuItem.Size = new System.Drawing.Size(262, 26);
+            this.chếĐộMànHìnhToolStripMenuItem.Text = "Tạo file mới";
+            // 
+            // mởFileToolStripMenuItem
+            // 
+            this.mởFileToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.open;
+            this.mởFileToolStripMenuItem.Name = "mởFileToolStripMenuItem";
+            this.mởFileToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+            | System.Windows.Forms.Keys.M)));
+            this.mởFileToolStripMenuItem.Size = new System.Drawing.Size(262, 26);
+            this.mởFileToolStripMenuItem.Text = "Mở file";
+            // 
+            // tsmiLuuFile
+            // 
+            this.tsmiLuuFile.Image = global::LTDT_demo.Properties.Resources.save_file;
+            this.tsmiLuuFile.Name = "tsmiLuuFile";
+            this.tsmiLuuFile.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.L)));
+            this.tsmiLuuFile.Size = new System.Drawing.Size(262, 26);
+            this.tsmiLuuFile.Text = "Lưu file";
+            this.tsmiLuuFile.Click += new System.EventHandler(this.tsmiLuuFile_Click);
+            // 
+            // xuấtFileToolStripMenuItem
+            // 
+            this.xuấtFileToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.export_file;
+            this.xuấtFileToolStripMenuItem.Name = "xuấtFileToolStripMenuItem";
+            this.xuấtFileToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.X)));
+            this.xuấtFileToolStripMenuItem.Size = new System.Drawing.Size(262, 26);
+            this.xuấtFileToolStripMenuItem.Text = "Xuất file";
+            // 
+            // thoátToolStripMenuItem
+            // 
+            this.thoátToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.log_out;
+            this.thoátToolStripMenuItem.Name = "thoátToolStripMenuItem";
+            this.thoátToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt) 
+            | System.Windows.Forms.Keys.T)));
+            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(262, 26);
+            this.thoátToolStripMenuItem.Text = "Thoát";
+            this.thoátToolStripMenuItem.Click += new System.EventHandler(this.thoátToolStripMenuItem_Click);
+            // 
+            // trợGiúpToolStripMenuItem
+            // 
+            this.trợGiúpToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.hướngDẫnSửDụngToolStripMenuItem,
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem});
+            this.trợGiúpToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.help;
+            this.trợGiúpToolStripMenuItem.Name = "trợGiúpToolStripMenuItem";
+            this.trợGiúpToolStripMenuItem.Size = new System.Drawing.Size(98, 24);
+            this.trợGiúpToolStripMenuItem.Text = "Trợ giúp";
+            // 
+            // hướngDẫnSửDụngToolStripMenuItem
+            // 
+            this.hướngDẫnSửDụngToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.refer_to_manual;
+            this.hướngDẫnSửDụngToolStripMenuItem.Name = "hướngDẫnSửDụngToolStripMenuItem";
+            this.hướngDẫnSửDụngToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt) 
+            | System.Windows.Forms.Keys.H)));
+            this.hướngDẫnSửDụngToolStripMenuItem.Size = new System.Drawing.Size(403, 26);
+            this.hướngDẫnSửDụngToolStripMenuItem.Text = "Hướng dẫn sử dụng";
+            this.hướngDẫnSửDụngToolStripMenuItem.Click += new System.EventHandler(this.hướngDẫnSửDụngToolStripMenuItem_Click);
+            // 
+            // giớiThiệuThuậtToánFordBellmanToolStripMenuItem
+            // 
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.info;
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Name = "giớiThiệuThuậtToánFordBellmanToolStripMenuItem";
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt) 
+            | System.Windows.Forms.Keys.G)));
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Size = new System.Drawing.Size(403, 26);
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Text = "Giới thiệu thuật toán Ford-Bellman";
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Click += new System.EventHandler(this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem_Click);
+            // 
+            // nạpDữLiệuMẫuToolStripMenuItem
+            // 
+            this.nạpDữLiệuMẫuToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.import_database;
+            this.nạpDữLiệuMẫuToolStripMenuItem.Name = "nạpDữLiệuMẫuToolStripMenuItem";
+            this.nạpDữLiệuMẫuToolStripMenuItem.Size = new System.Drawing.Size(154, 24);
+            this.nạpDữLiệuMẫuToolStripMenuItem.Text = "Nạp dữ liệu mẫu";
+            this.nạpDữLiệuMẫuToolStripMenuItem.Click += new System.EventHandler(this.nạpDữLiệuMẫuToolStripMenuItem_Click);
             // 
             // pnlNhapLieu
             // 
@@ -114,10 +208,9 @@ namespace LTDT_demo
             this.pnlNhapLieu.Controls.Add(this.grBoxCanh);
             this.pnlNhapLieu.Controls.Add(this.grBoxDinh);
             this.pnlNhapLieu.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlNhapLieu.Location = new System.Drawing.Point(14, 52);
-            this.pnlNhapLieu.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlNhapLieu.Location = new System.Drawing.Point(12, 43);
             this.pnlNhapLieu.Name = "pnlNhapLieu";
-            this.pnlNhapLieu.Size = new System.Drawing.Size(457, 758);
+            this.pnlNhapLieu.Size = new System.Drawing.Size(381, 632);
             this.pnlNhapLieu.TabIndex = 1;
             // 
             // dgvDSCanh
@@ -129,14 +222,14 @@ namespace LTDT_demo
             this.TramDau,
             this.TramCuoi,
             this.ChiPhi});
-            this.dgvDSCanh.Location = new System.Drawing.Point(5, 469);
-            this.dgvDSCanh.Margin = new System.Windows.Forms.Padding(4);
+            this.dgvDSCanh.Location = new System.Drawing.Point(4, 391);
             this.dgvDSCanh.Name = "dgvDSCanh";
             this.dgvDSCanh.ReadOnly = true;
             this.dgvDSCanh.RowHeadersWidth = 51;
             this.dgvDSCanh.RowTemplate.Height = 24;
-            this.dgvDSCanh.Size = new System.Drawing.Size(449, 286);
+            this.dgvDSCanh.Size = new System.Drawing.Size(374, 238);
             this.dgvDSCanh.TabIndex = 2;
+            this.dgvDSCanh.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDSCanh_CellClick);
             // 
             // TramDau
             // 
@@ -177,11 +270,9 @@ namespace LTDT_demo
             this.grBoxCanh.Controls.Add(this.lbDinhCuoi);
             this.grBoxCanh.Controls.Add(this.lbDinhDau);
             this.grBoxCanh.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grBoxCanh.Location = new System.Drawing.Point(5, 270);
-            this.grBoxCanh.Margin = new System.Windows.Forms.Padding(4);
+            this.grBoxCanh.Location = new System.Drawing.Point(4, 225);
             this.grBoxCanh.Name = "grBoxCanh";
-            this.grBoxCanh.Padding = new System.Windows.Forms.Padding(4);
-            this.grBoxCanh.Size = new System.Drawing.Size(449, 191);
+            this.grBoxCanh.Size = new System.Drawing.Size(374, 159);
             this.grBoxCanh.TabIndex = 1;
             this.grBoxCanh.TabStop = false;
             this.grBoxCanh.Text = "Cấu hình đường dây";
@@ -189,19 +280,17 @@ namespace LTDT_demo
             // cbbDinhCuoi
             // 
             this.cbbDinhCuoi.FormattingEnabled = true;
-            this.cbbDinhCuoi.Location = new System.Drawing.Point(343, 35);
-            this.cbbDinhCuoi.Margin = new System.Windows.Forms.Padding(4);
+            this.cbbDinhCuoi.Location = new System.Drawing.Point(286, 29);
             this.cbbDinhCuoi.Name = "cbbDinhCuoi";
-            this.cbbDinhCuoi.Size = new System.Drawing.Size(98, 30);
+            this.cbbDinhCuoi.Size = new System.Drawing.Size(82, 26);
             this.cbbDinhCuoi.TabIndex = 1;
             // 
             // cbbDinhDau
             // 
             this.cbbDinhDau.FormattingEnabled = true;
-            this.cbbDinhDau.Location = new System.Drawing.Point(124, 35);
-            this.cbbDinhDau.Margin = new System.Windows.Forms.Padding(4);
+            this.cbbDinhDau.Location = new System.Drawing.Point(103, 29);
             this.cbbDinhDau.Name = "cbbDinhDau";
-            this.cbbDinhDau.Size = new System.Drawing.Size(98, 30);
+            this.cbbDinhDau.Size = new System.Drawing.Size(82, 26);
             this.cbbDinhDau.TabIndex = 0;
             // 
             // btnSuaCanh
@@ -211,10 +300,9 @@ namespace LTDT_demo
             this.btnSuaCanh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSuaCanh.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSuaCanh.ForeColor = System.Drawing.Color.White;
-            this.btnSuaCanh.Location = new System.Drawing.Point(300, 134);
-            this.btnSuaCanh.Margin = new System.Windows.Forms.Padding(4);
+            this.btnSuaCanh.Location = new System.Drawing.Point(250, 112);
             this.btnSuaCanh.Name = "btnSuaCanh";
-            this.btnSuaCanh.Size = new System.Drawing.Size(131, 40);
+            this.btnSuaCanh.Size = new System.Drawing.Size(109, 33);
             this.btnSuaCanh.TabIndex = 5;
             this.btnSuaCanh.Text = "Sửa dây";
             this.btnSuaCanh.UseVisualStyleBackColor = false;
@@ -227,10 +315,9 @@ namespace LTDT_demo
             this.btnXoaCanh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnXoaCanh.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnXoaCanh.ForeColor = System.Drawing.Color.White;
-            this.btnXoaCanh.Location = new System.Drawing.Point(167, 134);
-            this.btnXoaCanh.Margin = new System.Windows.Forms.Padding(4);
+            this.btnXoaCanh.Location = new System.Drawing.Point(139, 112);
             this.btnXoaCanh.Name = "btnXoaCanh";
-            this.btnXoaCanh.Size = new System.Drawing.Size(118, 40);
+            this.btnXoaCanh.Size = new System.Drawing.Size(98, 33);
             this.btnXoaCanh.TabIndex = 4;
             this.btnXoaCanh.Text = "Xóa dây";
             this.btnXoaCanh.UseVisualStyleBackColor = false;
@@ -243,10 +330,9 @@ namespace LTDT_demo
             this.btnThemCanh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThemCanh.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThemCanh.ForeColor = System.Drawing.Color.White;
-            this.btnThemCanh.Location = new System.Drawing.Point(13, 134);
-            this.btnThemCanh.Margin = new System.Windows.Forms.Padding(4);
+            this.btnThemCanh.Location = new System.Drawing.Point(11, 112);
             this.btnThemCanh.Name = "btnThemCanh";
-            this.btnThemCanh.Size = new System.Drawing.Size(133, 40);
+            this.btnThemCanh.Size = new System.Drawing.Size(111, 33);
             this.btnThemCanh.TabIndex = 3;
             this.btnThemCanh.Text = "Thêm dây";
             this.btnThemCanh.UseVisualStyleBackColor = false;
@@ -255,38 +341,39 @@ namespace LTDT_demo
             // lbChiPhi
             // 
             this.lbChiPhi.AutoSize = true;
-            this.lbChiPhi.Location = new System.Drawing.Point(20, 79);
-            this.lbChiPhi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbChiPhi.Location = new System.Drawing.Point(17, 66);
             this.lbChiPhi.Name = "lbChiPhi";
-            this.lbChiPhi.Size = new System.Drawing.Size(236, 44);
+            this.lbChiPhi.Size = new System.Drawing.Size(193, 36);
             this.lbChiPhi.TabIndex = 5;
             this.lbChiPhi.Text = "Chi phí xây dựng đường dây\r\n(Đơn vị: triệu VNĐ)\r\n";
             // 
             // nUDChiPhi
             // 
-            this.nUDChiPhi.Location = new System.Drawing.Point(280, 84);
-            this.nUDChiPhi.Margin = new System.Windows.Forms.Padding(4);
+            this.nUDChiPhi.Location = new System.Drawing.Point(233, 70);
+            this.nUDChiPhi.Minimum = new decimal(new int[] {
+            100,
+            0,
+            0,
+            -2147483648});
             this.nUDChiPhi.Name = "nUDChiPhi";
-            this.nUDChiPhi.Size = new System.Drawing.Size(145, 29);
+            this.nUDChiPhi.Size = new System.Drawing.Size(121, 26);
             this.nUDChiPhi.TabIndex = 2;
             // 
             // lbDinhCuoi
             // 
             this.lbDinhCuoi.AutoSize = true;
-            this.lbDinhCuoi.Location = new System.Drawing.Point(244, 38);
-            this.lbDinhCuoi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbDinhCuoi.Location = new System.Drawing.Point(203, 32);
             this.lbDinhCuoi.Name = "lbDinhCuoi";
-            this.lbDinhCuoi.Size = new System.Drawing.Size(89, 22);
+            this.lbDinhCuoi.Size = new System.Drawing.Size(74, 18);
             this.lbDinhCuoi.TabIndex = 1;
             this.lbDinhCuoi.Text = "Trạm cuối";
             // 
             // lbDinhDau
             // 
             this.lbDinhDau.AutoSize = true;
-            this.lbDinhDau.Location = new System.Drawing.Point(26, 38);
-            this.lbDinhDau.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbDinhDau.Location = new System.Drawing.Point(22, 32);
             this.lbDinhDau.Name = "lbDinhDau";
-            this.lbDinhDau.Size = new System.Drawing.Size(86, 22);
+            this.lbDinhDau.Size = new System.Drawing.Size(74, 18);
             this.lbDinhDau.TabIndex = 0;
             this.lbDinhDau.Text = "Trạm đầu";
             // 
@@ -304,11 +391,9 @@ namespace LTDT_demo
             this.grBoxDinh.Controls.Add(this.lbDiemNguon);
             this.grBoxDinh.Controls.Add(this.lbSoDInh);
             this.grBoxDinh.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grBoxDinh.Location = new System.Drawing.Point(4, 4);
-            this.grBoxDinh.Margin = new System.Windows.Forms.Padding(4);
+            this.grBoxDinh.Location = new System.Drawing.Point(3, 3);
             this.grBoxDinh.Name = "grBoxDinh";
-            this.grBoxDinh.Padding = new System.Windows.Forms.Padding(4);
-            this.grBoxDinh.Size = new System.Drawing.Size(450, 259);
+            this.grBoxDinh.Size = new System.Drawing.Size(375, 216);
             this.grBoxDinh.TabIndex = 0;
             this.grBoxDinh.TabStop = false;
             this.grBoxDinh.Text = "Cấu hình trạm";
@@ -316,28 +401,25 @@ namespace LTDT_demo
             // cbbDiemDich
             // 
             this.cbbDiemDich.FormattingEnabled = true;
-            this.cbbDiemDich.Location = new System.Drawing.Point(295, 106);
-            this.cbbDiemDich.Margin = new System.Windows.Forms.Padding(4);
+            this.cbbDiemDich.Location = new System.Drawing.Point(246, 88);
             this.cbbDiemDich.Name = "cbbDiemDich";
-            this.cbbDiemDich.Size = new System.Drawing.Size(144, 30);
+            this.cbbDiemDich.Size = new System.Drawing.Size(121, 26);
             this.cbbDiemDich.TabIndex = 2;
             // 
             // cbbDiemNguon
             // 
             this.cbbDiemNguon.FormattingEnabled = true;
-            this.cbbDiemNguon.Location = new System.Drawing.Point(295, 65);
-            this.cbbDiemNguon.Margin = new System.Windows.Forms.Padding(4);
+            this.cbbDiemNguon.Location = new System.Drawing.Point(246, 54);
             this.cbbDiemNguon.Name = "cbbDiemNguon";
-            this.cbbDiemNguon.Size = new System.Drawing.Size(144, 30);
+            this.cbbDiemNguon.Size = new System.Drawing.Size(121, 26);
             this.cbbDiemNguon.TabIndex = 1;
             // 
             // lbSoDinhHienCo
             // 
             this.lbSoDinhHienCo.AutoSize = true;
-            this.lbSoDinhHienCo.Location = new System.Drawing.Point(316, 29);
-            this.lbSoDinhHienCo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbSoDinhHienCo.Location = new System.Drawing.Point(263, 24);
             this.lbSoDinhHienCo.Name = "lbSoDinhHienCo";
-            this.lbSoDinhHienCo.Size = new System.Drawing.Size(20, 22);
+            this.lbSoDinhHienCo.Size = new System.Drawing.Size(16, 18);
             this.lbSoDinhHienCo.TabIndex = 0;
             this.lbSoDinhHienCo.Text = "0";
             // 
@@ -348,10 +430,9 @@ namespace LTDT_demo
             this.btnSuaDinh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSuaDinh.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSuaDinh.ForeColor = System.Drawing.Color.White;
-            this.btnSuaDinh.Location = new System.Drawing.Point(306, 203);
-            this.btnSuaDinh.Margin = new System.Windows.Forms.Padding(4);
+            this.btnSuaDinh.Location = new System.Drawing.Point(255, 169);
             this.btnSuaDinh.Name = "btnSuaDinh";
-            this.btnSuaDinh.Size = new System.Drawing.Size(131, 40);
+            this.btnSuaDinh.Size = new System.Drawing.Size(109, 33);
             this.btnSuaDinh.TabIndex = 6;
             this.btnSuaDinh.Text = "Sửa trạm";
             this.btnSuaDinh.UseVisualStyleBackColor = false;
@@ -359,19 +440,17 @@ namespace LTDT_demo
             // 
             // txtBoxTenDinh
             // 
-            this.txtBoxTenDinh.Location = new System.Drawing.Point(125, 151);
-            this.txtBoxTenDinh.Margin = new System.Windows.Forms.Padding(4);
+            this.txtBoxTenDinh.Location = new System.Drawing.Point(104, 126);
             this.txtBoxTenDinh.Name = "txtBoxTenDinh";
-            this.txtBoxTenDinh.Size = new System.Drawing.Size(119, 29);
+            this.txtBoxTenDinh.Size = new System.Drawing.Size(100, 26);
             this.txtBoxTenDinh.TabIndex = 3;
             // 
             // lbTenDinh
             // 
             this.lbTenDinh.AutoSize = true;
-            this.lbTenDinh.Location = new System.Drawing.Point(22, 155);
-            this.lbTenDinh.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbTenDinh.Location = new System.Drawing.Point(18, 129);
             this.lbTenDinh.Name = "lbTenDinh";
-            this.lbTenDinh.Size = new System.Drawing.Size(82, 22);
+            this.lbTenDinh.Size = new System.Drawing.Size(70, 18);
             this.lbTenDinh.TabIndex = 8;
             this.lbTenDinh.Text = "Tên trạm";
             // 
@@ -382,10 +461,9 @@ namespace LTDT_demo
             this.btnXoaDinh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnXoaDinh.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnXoaDinh.ForeColor = System.Drawing.Color.White;
-            this.btnXoaDinh.Location = new System.Drawing.Point(158, 203);
-            this.btnXoaDinh.Margin = new System.Windows.Forms.Padding(4);
+            this.btnXoaDinh.Location = new System.Drawing.Point(132, 169);
             this.btnXoaDinh.Name = "btnXoaDinh";
-            this.btnXoaDinh.Size = new System.Drawing.Size(131, 40);
+            this.btnXoaDinh.Size = new System.Drawing.Size(109, 33);
             this.btnXoaDinh.TabIndex = 5;
             this.btnXoaDinh.Text = "Xóa trạm";
             this.btnXoaDinh.UseVisualStyleBackColor = false;
@@ -398,10 +476,9 @@ namespace LTDT_demo
             this.btnThemDinh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThemDinh.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThemDinh.ForeColor = System.Drawing.Color.White;
-            this.btnThemDinh.Location = new System.Drawing.Point(11, 203);
-            this.btnThemDinh.Margin = new System.Windows.Forms.Padding(4);
+            this.btnThemDinh.Location = new System.Drawing.Point(9, 169);
             this.btnThemDinh.Name = "btnThemDinh";
-            this.btnThemDinh.Size = new System.Drawing.Size(131, 40);
+            this.btnThemDinh.Size = new System.Drawing.Size(109, 33);
             this.btnThemDinh.TabIndex = 4;
             this.btnThemDinh.Text = "Thêm trạm";
             this.btnThemDinh.UseVisualStyleBackColor = false;
@@ -410,40 +487,36 @@ namespace LTDT_demo
             // lbDiemDich
             // 
             this.lbDiemDich.AutoSize = true;
-            this.lbDiemDich.Location = new System.Drawing.Point(18, 109);
-            this.lbDiemDich.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbDiemDich.Location = new System.Drawing.Point(15, 91);
             this.lbDiemDich.Name = "lbDiemDich";
-            this.lbDiemDich.Size = new System.Drawing.Size(214, 22);
+            this.lbDiemDich.Size = new System.Drawing.Size(178, 18);
             this.lbDiemDich.TabIndex = 5;
             this.lbDiemDich.Text = "Trạm tiêu thụ (điểm đích)";
             // 
             // lbDiemNguon
             // 
             this.lbDiemNguon.AutoSize = true;
-            this.lbDiemNguon.Location = new System.Drawing.Point(18, 68);
-            this.lbDiemNguon.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbDiemNguon.Location = new System.Drawing.Point(15, 57);
             this.lbDiemNguon.Name = "lbDiemNguon";
-            this.lbDiemNguon.Size = new System.Drawing.Size(245, 22);
+            this.lbDiemNguon.Size = new System.Drawing.Size(204, 18);
             this.lbDiemNguon.TabIndex = 2;
             this.lbDiemNguon.Text = "Trạm phát điện (điểm nguồn)";
             // 
             // lbSoDInh
             // 
             this.lbSoDInh.AutoSize = true;
-            this.lbSoDInh.Location = new System.Drawing.Point(18, 29);
-            this.lbSoDInh.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbSoDInh.Location = new System.Drawing.Point(15, 24);
             this.lbSoDInh.Name = "lbSoDInh";
-            this.lbSoDInh.Size = new System.Drawing.Size(284, 22);
+            this.lbSoDInh.Size = new System.Drawing.Size(232, 18);
             this.lbSoDInh.TabIndex = 1;
             this.lbSoDInh.Text = "Số trạm biến áp hiện tại (số đỉnh):\r\n";
             // 
             // pnlDoThi
             // 
             this.pnlDoThi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.pnlDoThi.Location = new System.Drawing.Point(479, 52);
-            this.pnlDoThi.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlDoThi.Location = new System.Drawing.Point(399, 43);
             this.pnlDoThi.Name = "pnlDoThi";
-            this.pnlDoThi.Size = new System.Drawing.Size(896, 570);
+            this.pnlDoThi.Size = new System.Drawing.Size(747, 475);
             this.pnlDoThi.TabIndex = 3;
             this.pnlDoThi.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlDoThi_Paint);
             // 
@@ -456,78 +529,75 @@ namespace LTDT_demo
             this.pnlKetQua.Controls.Add(this.lbTongChiPhi);
             this.pnlKetQua.Controls.Add(this.lbDuongDi);
             this.pnlKetQua.Controls.Add(this.txtBoxDuongDi);
-            this.pnlKetQua.Location = new System.Drawing.Point(730, 629);
-            this.pnlKetQua.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlKetQua.Location = new System.Drawing.Point(608, 524);
             this.pnlKetQua.Name = "pnlKetQua";
-            this.pnlKetQua.Size = new System.Drawing.Size(646, 178);
+            this.pnlKetQua.Size = new System.Drawing.Size(538, 148);
             this.pnlKetQua.TabIndex = 4;
             // 
             // btnXemKQChiTiet
             // 
-            this.btnXemKQChiTiet.Location = new System.Drawing.Point(397, 120);
-            this.btnXemKQChiTiet.Margin = new System.Windows.Forms.Padding(4);
+            this.btnXemKQChiTiet.BackColor = System.Drawing.Color.DodgerBlue;
+            this.btnXemKQChiTiet.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
+            this.btnXemKQChiTiet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnXemKQChiTiet.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnXemKQChiTiet.ForeColor = System.Drawing.Color.White;
+            this.btnXemKQChiTiet.Location = new System.Drawing.Point(342, 104);
             this.btnXemKQChiTiet.Name = "btnXemKQChiTiet";
-            this.btnXemKQChiTiet.Size = new System.Drawing.Size(191, 46);
+            this.btnXemKQChiTiet.Size = new System.Drawing.Size(181, 33);
             this.btnXemKQChiTiet.TabIndex = 5;
             this.btnXemKQChiTiet.Text = "Xem kết quả chi tiết";
-            this.btnXemKQChiTiet.UseVisualStyleBackColor = true;
+            this.btnXemKQChiTiet.UseVisualStyleBackColor = false;
             this.btnXemKQChiTiet.Click += new System.EventHandler(this.btnXemKQChiTiet_Click);
             // 
             // lbKetQua
             // 
             this.lbKetQua.AutoSize = true;
-            this.lbKetQua.Location = new System.Drawing.Point(17, 0);
-            this.lbKetQua.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbKetQua.Location = new System.Drawing.Point(14, 0);
             this.lbKetQua.Name = "lbKetQua";
-            this.lbKetQua.Size = new System.Drawing.Size(71, 22);
+            this.lbKetQua.Size = new System.Drawing.Size(59, 18);
             this.lbKetQua.TabIndex = 4;
             this.lbKetQua.Text = "Kết quả";
             // 
             // txtBoxTongChiPhi
             // 
-            this.txtBoxTongChiPhi.Location = new System.Drawing.Point(149, 130);
-            this.txtBoxTongChiPhi.Margin = new System.Windows.Forms.Padding(4);
+            this.txtBoxTongChiPhi.Location = new System.Drawing.Point(124, 108);
             this.txtBoxTongChiPhi.Name = "txtBoxTongChiPhi";
-            this.txtBoxTongChiPhi.Size = new System.Drawing.Size(161, 29);
+            this.txtBoxTongChiPhi.Size = new System.Drawing.Size(135, 26);
             this.txtBoxTongChiPhi.TabIndex = 2;
             // 
             // lbTongChiPhi
             // 
             this.lbTongChiPhi.AutoSize = true;
-            this.lbTongChiPhi.Location = new System.Drawing.Point(17, 133);
-            this.lbTongChiPhi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbTongChiPhi.Location = new System.Drawing.Point(14, 111);
             this.lbTongChiPhi.Name = "lbTongChiPhi";
-            this.lbTongChiPhi.Size = new System.Drawing.Size(109, 22);
+            this.lbTongChiPhi.Size = new System.Drawing.Size(87, 18);
             this.lbTongChiPhi.TabIndex = 3;
             this.lbTongChiPhi.Text = "Tổng chi phí";
             // 
             // lbDuongDi
             // 
             this.lbDuongDi.AutoSize = true;
-            this.lbDuongDi.Location = new System.Drawing.Point(17, 42);
-            this.lbDuongDi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbDuongDi.Location = new System.Drawing.Point(14, 35);
             this.lbDuongDi.Name = "lbDuongDi";
-            this.lbDuongDi.Size = new System.Drawing.Size(137, 22);
+            this.lbDuongDi.Size = new System.Drawing.Size(109, 18);
             this.lbDuongDi.TabIndex = 0;
             this.lbDuongDi.Text = "Đường đi tối ưu";
             // 
             // txtBoxDuongDi
             // 
-            this.txtBoxDuongDi.Location = new System.Drawing.Point(149, 38);
-            this.txtBoxDuongDi.Margin = new System.Windows.Forms.Padding(4);
+            this.txtBoxDuongDi.Location = new System.Drawing.Point(124, 32);
             this.txtBoxDuongDi.Multiline = true;
             this.txtBoxDuongDi.Name = "txtBoxDuongDi";
-            this.txtBoxDuongDi.Size = new System.Drawing.Size(310, 74);
+            this.txtBoxDuongDi.Size = new System.Drawing.Size(259, 62);
             this.txtBoxDuongDi.TabIndex = 1;
             // 
             // pnlChucNang
             // 
             this.pnlChucNang.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
             this.pnlChucNang.Controls.Add(this.grBoxChucNang);
-            this.pnlChucNang.Location = new System.Drawing.Point(479, 629);
-            this.pnlChucNang.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlChucNang.Location = new System.Drawing.Point(399, 524);
             this.pnlChucNang.Name = "pnlChucNang";
-            this.pnlChucNang.Size = new System.Drawing.Size(244, 178);
+            this.pnlChucNang.Size = new System.Drawing.Size(203, 148);
             this.pnlChucNang.TabIndex = 5;
             // 
             // grBoxChucNang
@@ -535,11 +605,9 @@ namespace LTDT_demo
             this.grBoxChucNang.Controls.Add(this.btnVeDoThi);
             this.grBoxChucNang.Controls.Add(this.btnXoaDuLieu);
             this.grBoxChucNang.Controls.Add(this.btnTinhDuongDI);
-            this.grBoxChucNang.Location = new System.Drawing.Point(5, 5);
-            this.grBoxChucNang.Margin = new System.Windows.Forms.Padding(4);
+            this.grBoxChucNang.Location = new System.Drawing.Point(4, 4);
             this.grBoxChucNang.Name = "grBoxChucNang";
-            this.grBoxChucNang.Padding = new System.Windows.Forms.Padding(4);
-            this.grBoxChucNang.Size = new System.Drawing.Size(235, 169);
+            this.grBoxChucNang.Size = new System.Drawing.Size(196, 141);
             this.grBoxChucNang.TabIndex = 0;
             this.grBoxChucNang.TabStop = false;
             this.grBoxChucNang.Text = "Chức năng chính";
@@ -547,10 +615,9 @@ namespace LTDT_demo
             // btnVeDoThi
             // 
             this.btnVeDoThi.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnVeDoThi.Location = new System.Drawing.Point(38, 124);
-            this.btnVeDoThi.Margin = new System.Windows.Forms.Padding(4);
+            this.btnVeDoThi.Location = new System.Drawing.Point(32, 103);
             this.btnVeDoThi.Name = "btnVeDoThi";
-            this.btnVeDoThi.Size = new System.Drawing.Size(156, 41);
+            this.btnVeDoThi.Size = new System.Drawing.Size(130, 34);
             this.btnVeDoThi.TabIndex = 3;
             this.btnVeDoThi.Text = "Vẽ đồ thị";
             this.btnVeDoThi.UseVisualStyleBackColor = true;
@@ -559,10 +626,9 @@ namespace LTDT_demo
             // btnXoaDuLieu
             // 
             this.btnXoaDuLieu.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXoaDuLieu.Location = new System.Drawing.Point(38, 74);
-            this.btnXoaDuLieu.Margin = new System.Windows.Forms.Padding(4);
+            this.btnXoaDuLieu.Location = new System.Drawing.Point(32, 62);
             this.btnXoaDuLieu.Name = "btnXoaDuLieu";
-            this.btnXoaDuLieu.Size = new System.Drawing.Size(156, 41);
+            this.btnXoaDuLieu.Size = new System.Drawing.Size(130, 34);
             this.btnXoaDuLieu.TabIndex = 1;
             this.btnXoaDuLieu.Text = "Xóa dữ liệu";
             this.btnXoaDuLieu.UseVisualStyleBackColor = true;
@@ -571,116 +637,19 @@ namespace LTDT_demo
             // btnTinhDuongDI
             // 
             this.btnTinhDuongDI.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTinhDuongDI.Location = new System.Drawing.Point(38, 26);
-            this.btnTinhDuongDI.Margin = new System.Windows.Forms.Padding(4);
+            this.btnTinhDuongDI.Location = new System.Drawing.Point(32, 22);
             this.btnTinhDuongDI.Name = "btnTinhDuongDI";
-            this.btnTinhDuongDI.Size = new System.Drawing.Size(156, 41);
+            this.btnTinhDuongDI.Size = new System.Drawing.Size(130, 34);
             this.btnTinhDuongDI.TabIndex = 0;
             this.btnTinhDuongDI.Text = "Tính đường đi";
             this.btnTinhDuongDI.UseVisualStyleBackColor = true;
             this.btnTinhDuongDI.Click += new System.EventHandler(this.btnTinhDuongDI_Click);
             // 
-            // càiĐặtToolStripMenuItem
-            // 
-            this.càiĐặtToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.chếĐộMànHìnhToolStripMenuItem,
-            this.mởFileToolStripMenuItem,
-            this.tsmiLuuFile,
-            this.xuấtFileToolStripMenuItem,
-            this.thoátToolStripMenuItem});
-            this.càiĐặtToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.wrench;
-            this.càiĐặtToolStripMenuItem.Name = "càiĐặtToolStripMenuItem";
-            this.càiĐặtToolStripMenuItem.Size = new System.Drawing.Size(103, 32);
-            this.càiĐặtToolStripMenuItem.Text = "Cài đặt";
-            // 
-            // chếĐộMànHìnhToolStripMenuItem
-            // 
-            this.chếĐộMànHìnhToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.add;
-            this.chếĐộMànHìnhToolStripMenuItem.Name = "chếĐộMànHìnhToolStripMenuItem";
-            this.chếĐộMànHìnhToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-            | System.Windows.Forms.Keys.T)));
-            this.chếĐộMànHìnhToolStripMenuItem.Size = new System.Drawing.Size(315, 34);
-            this.chếĐộMànHìnhToolStripMenuItem.Text = "Tạo file mới";
-            // 
-            // mởFileToolStripMenuItem
-            // 
-            this.mởFileToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.open;
-            this.mởFileToolStripMenuItem.Name = "mởFileToolStripMenuItem";
-            this.mởFileToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-            | System.Windows.Forms.Keys.M)));
-            this.mởFileToolStripMenuItem.Size = new System.Drawing.Size(315, 34);
-            this.mởFileToolStripMenuItem.Text = "Mở file";
-            // 
-            // tsmiLuuFile
-            // 
-            this.tsmiLuuFile.Image = global::LTDT_demo.Properties.Resources.save_file;
-            this.tsmiLuuFile.Name = "tsmiLuuFile";
-            this.tsmiLuuFile.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.L)));
-            this.tsmiLuuFile.Size = new System.Drawing.Size(315, 34);
-            this.tsmiLuuFile.Text = "Lưu file";
-            this.tsmiLuuFile.Click += new System.EventHandler(this.tsmiLuuFile_Click);
-            // 
-            // xuấtFileToolStripMenuItem
-            // 
-            this.xuấtFileToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.export_file;
-            this.xuấtFileToolStripMenuItem.Name = "xuấtFileToolStripMenuItem";
-            this.xuấtFileToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.X)));
-            this.xuấtFileToolStripMenuItem.Size = new System.Drawing.Size(315, 34);
-            this.xuấtFileToolStripMenuItem.Text = "Xuất file";
-            // 
-            // thoátToolStripMenuItem
-            // 
-            this.thoátToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.log_out;
-            this.thoátToolStripMenuItem.Name = "thoátToolStripMenuItem";
-            this.thoátToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt) 
-            | System.Windows.Forms.Keys.T)));
-            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(315, 34);
-            this.thoátToolStripMenuItem.Text = "Thoát";
-            this.thoátToolStripMenuItem.Click += new System.EventHandler(this.thoátToolStripMenuItem_Click);
-            // 
-            // trợGiúpToolStripMenuItem
-            // 
-            this.trợGiúpToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.hướngDẫnSửDụngToolStripMenuItem,
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem});
-            this.trợGiúpToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.help;
-            this.trợGiúpToolStripMenuItem.Name = "trợGiúpToolStripMenuItem";
-            this.trợGiúpToolStripMenuItem.Size = new System.Drawing.Size(113, 32);
-            this.trợGiúpToolStripMenuItem.Text = "Trợ giúp";
-            // 
-            // hướngDẫnSửDụngToolStripMenuItem
-            // 
-            this.hướngDẫnSửDụngToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.refer_to_manual;
-            this.hướngDẫnSửDụngToolStripMenuItem.Name = "hướngDẫnSửDụngToolStripMenuItem";
-            this.hướngDẫnSửDụngToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt) 
-            | System.Windows.Forms.Keys.H)));
-            this.hướngDẫnSửDụngToolStripMenuItem.Size = new System.Drawing.Size(484, 34);
-            this.hướngDẫnSửDụngToolStripMenuItem.Text = "Hướng dẫn sử dụng";
-            this.hướngDẫnSửDụngToolStripMenuItem.Click += new System.EventHandler(this.hướngDẫnSửDụngToolStripMenuItem_Click);
-            // 
-            // giớiThiệuThuậtToánFordBellmanToolStripMenuItem
-            // 
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.info;
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Name = "giớiThiệuThuậtToánFordBellmanToolStripMenuItem";
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt) 
-            | System.Windows.Forms.Keys.G)));
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Size = new System.Drawing.Size(484, 34);
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Text = "Giới thiệu thuật toán Ford-Bellman";
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Click += new System.EventHandler(this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem_Click);
-            // 
-            // nạpDữLiệuMẫuToolStripMenuItem
-            // 
-            this.nạpDữLiệuMẫuToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.import_database;
-            this.nạpDữLiệuMẫuToolStripMenuItem.Name = "nạpDữLiệuMẫuToolStripMenuItem";
-            this.nạpDữLiệuMẫuToolStripMenuItem.Size = new System.Drawing.Size(180, 32);
-            this.nạpDữLiệuMẫuToolStripMenuItem.Text = "Nạp dữ liệu mẫu";
-            this.nạpDữLiệuMẫuToolStripMenuItem.Click += new System.EventHandler(this.nạpDữLiệuMẫuToolStripMenuItem_Click);
-            // 
             // frmMain
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1390, 824);
+            this.ClientSize = new System.Drawing.Size(1158, 687);
             this.Controls.Add(this.pnlChucNang);
             this.Controls.Add(this.pnlKetQua);
             this.Controls.Add(this.pnlDoThi);
@@ -689,7 +658,6 @@ namespace LTDT_demo
             this.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.menuStrip1;
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmMain";
             this.Text = "ỨNG DỤNG THUẬT TOÁN FORD-BELLMAN TRONG THIẾT KẾ MẠNG ĐIỆN";
             this.Load += new System.EventHandler(this.frmMain_Load);

@@ -53,6 +53,18 @@ namespace LTDT_demo
             cbbDinhDau.SelectedIndex = -1;
             cbbDinhCuoi.SelectedIndex = -1;
         }
+        private void dgvDSCanh_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            int idRow = e.RowIndex;
+            if (idRow == -1) return;
+            hienThiDuLieuDong(idRow);
+        }
+        void hienThiDuLieuDong(int idRow)
+        {
+            cbbDinhDau.Text = dgvDSCanh.Rows[idRow].Cells[0].Value.ToString();
+            cbbDinhCuoi.Text = dgvDSCanh.Rows[idRow].Cells[1].Value.ToString();
+            nUDChiPhi.Value = Convert.ToDecimal(dgvDSCanh.Rows[idRow].Cells[2].Value);
+        } 
         #endregion
         private void tsmiLuuFile_Click(object sender, EventArgs e)
         {
@@ -99,9 +111,11 @@ namespace LTDT_demo
             DialogResult dr = MessageBox.Show($"Bạn có chắc muốn xóa trạm {txtBoxTenDinh.Text}?", "Cảnh báo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (dr == DialogResult.No) return;
             dsDinh.Remove(dinhCanXoa);
+            dsCanh.RemoveAll(c => c.dinhDau.tenDinh == dinhCanXoa.tenDinh || c.dinhCuoi.tenDinh == dinhCanXoa.tenDinh);
             soDinh--;
             lbSoDinhHienCo.Text = soDinh.ToString();
             CapNhapCbb();
+            TaiDuLieuDGV();
             txtBoxTenDinh.Text = "";
             MessageBox.Show("Đã xóa thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -130,6 +144,7 @@ namespace LTDT_demo
                 txtBoxTenDinh.Text = frmSuaTram.tenDinhMoi;
                 MessageBox.Show("Sửa trạm thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CapNhapCbb();
+                TaiDuLieuDGV();
             }
         }
         private void btnThemCanh_Click(object sender, EventArgs e)
@@ -159,12 +174,6 @@ namespace LTDT_demo
                 cbbDinhDau.Focus();
                 return;
             }
-            else if (nUDChiPhi.Value < 1)
-            {
-                MessageBox.Show("Chưa nhập chi phí xây dựng đường dây!", "Thông báo", MessageBoxButtons.OK);
-                nUDChiPhi.Focus();
-                return;
-            }
             Dinh dinh1 = dsDinh.FirstOrDefault(d => d.tenDinh == cbbDinhDau.Text);
             Dinh dinh2 = dsDinh.FirstOrDefault(d => d.tenDinh == cbbDinhCuoi.Text);
             Canh canhMoi = new Canh(dinh1, dinh2, Convert.ToInt32(nUDChiPhi.Value));
@@ -186,7 +195,7 @@ namespace LTDT_demo
                 cbbDinhCuoi.Focus();
                 return;
             }
-            DialogResult dr = MessageBox.Show("Bạn có chắc muốn xóa cạnh này?", "Cảnh báo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            DialogResult dr = MessageBox.Show("Bạn có chắc muốn xóa dây này?", "Cảnh báo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (dr == DialogResult.No) return;
             Canh canhCanXoa = dsCanh.FirstOrDefault(c => c.dinhDau.tenDinh == cbbDinhDau.Text && c.dinhCuoi.tenDinh == cbbDinhCuoi.Text);
             if (canhCanXoa == null)
@@ -211,12 +220,6 @@ namespace LTDT_demo
             {
                 MessageBox.Show("Chưa chọn trạm cuối!", "Thông báo", MessageBoxButtons.OK);
                 cbbDinhCuoi.Focus();
-                return;
-            }
-            else if (nUDChiPhi.Value < 1)
-            {
-                MessageBox.Show("Chưa nhập chi phí xây dựng đường dây!", "Thông báo", MessageBoxButtons.OK);
-                nUDChiPhi.Focus();
                 return;
             }
             Canh canhCanSua = dsCanh.FirstOrDefault(c => c.dinhDau.tenDinh == cbbDinhDau.Text && c.dinhCuoi.tenDinh == cbbDinhCuoi.Text);
@@ -385,6 +388,7 @@ namespace LTDT_demo
         }
         #endregion
 
+        #region chucNangChinh
         private void btnTinhDuongDI_Click(object sender, EventArgs e)
         {
             if (cbbDiemNguon.SelectedIndex == -1)
@@ -432,8 +436,6 @@ namespace LTDT_demo
             txtBoxDuongDi.Text = loTrinh;
             txtBoxTongChiPhi.Text = tongChiPhi.ToString();
         }
-
-
         private void btnXoaDuLieu_Click(object sender, EventArgs e)
         {
             if (dsDinh.Count == 0)
@@ -456,12 +458,22 @@ namespace LTDT_demo
             MessageBox.Show("Đã xóa thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             txtBoxTenDinh.Focus();
         }
-
         private void btnVeDoThi_Click(object sender, EventArgs e)
         {
+            if (cbbDiemNguon.SelectedIndex == -1)
+            {
+                MessageBox.Show("Chưa chọn trạm phát điện.", "Thông báo", MessageBoxButtons.OK);
+                return;
+            }
+            if (cbbDiemDich.SelectedIndex == -1)
+            {
+                MessageBox.Show("Chưa chọn trạm tiêu thụ.", "Thông báo", MessageBoxButtons.OK);
+                return;
+            }
             tinhToanToaDoCacTram();
             pnlDoThi.Invalidate();
         }
+        #endregion
 
         private void nạpDữLiệuMẫuToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -506,9 +518,9 @@ namespace LTDT_demo
         {
             string noiDung =
         "1. Nạp dữ liệu mẫu hoặc thêm trạm & tuyến điện.\n" +
-        "2. Bấm Vẽ đồ thị để xem các trạm và trọng số.\n" +
-        "3. Chọn Trạm phát điện và Trạm tiêu thụ.\n" +
-        "4. Bấm Tính để xem lộ trình và tổng chi phí.";
+        "2. Chọn Trạm phát điện và Trạm tiêu thụ.\n" +
+        "3. Bấm Vẽ đồ thị để xem các trạm, đường dây điện và chi phí xây dựng đường dây. Trạm phát điện có màu tím, trạm tiêu thụ có màu vàng.\n" +
+        "4. Bấm \"Tính đường đi\" để xem lộ trình và tổng chi phí.";
 
             MessageBox.Show(noiDung, "Hướng dẫn sử dụng", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
