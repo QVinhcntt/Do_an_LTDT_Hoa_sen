@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace LTDT_demo
 {
@@ -20,6 +21,7 @@ namespace LTDT_demo
         List<Dinh> dsDinh = new List<Dinh>();
         List<Canh> dsCanh = new List<Canh>();
         List<BuocFordBellman> lichSu = new List<BuocFordBellman>();
+        string dataPath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "data"));
         #region taiDuLieu
         private void frmMain_Load(object sender, EventArgs e)
         {
@@ -66,10 +68,7 @@ namespace LTDT_demo
             nUDChiPhi.Value = Convert.ToDecimal(dgvDSCanh.Rows[idRow].Cells[2].Value);
         } 
         #endregion
-        private void tsmiLuuFile_Click(object sender, EventArgs e)
-        {
-
-        }
+  
         #region chucNangCauHinh
         private void btnThemDinh_Click(object sender, EventArgs e)
         {
@@ -474,6 +473,139 @@ namespace LTDT_demo
             pnlDoThi.Invalidate();
         }
         #endregion
+
+        private void tsmiLuuFile_Click(object sender, EventArgs e)
+        {
+            /*Quy tắc lưu file:
+             * Dòng đầu gồm 4 thông số: n đỉnh, m cạnh, điểm nguồn, điểm đích
+             * Dòng thứ hai: dãy tên đỉnh
+             * m dòng tiếp theo, mỗi dòng gồm 3 thông tin (đỉnh đầu, đỉnh cuối, trọng số)
+             * Các thông số cách nhau bởi dấu cách
+             */
+            if (dsDinh.Count == 0) return;
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Title = "Chọn nơi lưu file";
+                sfd.Filter = "Tệp văn bản (*.txt)|*.txt";
+                sfd.FileName = this.Text;
+                if(sfd.ShowDialog() == DialogResult.OK)
+                {
+                    var sbDinh = new System.Text.StringBuilder();
+                    foreach (var dinh in dsDinh)
+                    {
+                        sbDinh.Append(dinh.tenDinh).Append(" ");
+                    }
+                    string chuoiDinh = sbDinh.ToString();
+
+                    var sbCanh = new System.Text.StringBuilder();
+                    foreach (var canh in dsCanh)
+                    {
+                        sbCanh.Append(canh.dinhDau.tenDinh).Append(" ").Append(canh.dinhCuoi.tenDinh).Append(" ").Append(canh.trongSo).Append("\n");
+                    }
+                    string chuoiCanh = sbCanh.ToString();
+                    string chuoiCanLuu = dsDinh.Count().ToString() + " " + 
+                        dsCanh.Count().ToString() + " " + 
+                        cbbDiemNguon.Text + " " +
+                        cbbDiemDich.Text + "\n" +
+                        chuoiDinh + "\n" + 
+                        chuoiCanh;
+                    File.WriteAllText(sfd.FileName, chuoiCanLuu);
+                    this.Text = Path.GetFileNameWithoutExtension(sfd.FileName);
+                }
+            }
+        }
+        private void tsmiTaoFileMoi_Click(object sender, EventArgs e)
+        {
+            if (dsDinh.Count == 0) return;
+            dsDinh.Clear();
+            dsCanh.Clear();
+            lichSu.Clear();
+            soDinh = 0;
+            CapNhapCbb();
+            TaiDuLieuDGV();
+            lbSoDinhHienCo.Text = dsDinh.Count.ToString();
+            txtBoxTenDinh.Text = "";
+            nUDChiPhi.Value = 0;
+            pnlDoThi.Invalidate();
+            this.Text = "Untitled";
+        }
+        private void tsmiMoFile_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.Title = "Chọn file muốn mở";
+                ofd.Filter = "Tệp văn bản (*.txt)|*.txt";
+
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    string[] cacDong = File.ReadAllLines(ofd.FileName);
+                    string[] dongDau = cacDong[0].Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    string[] dongHai = cacDong[1].Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+                    //Kiểm tra file có hợp lệ, chuẩn định dạng hay chưa
+                    int testDinh, testCanh, test;
+                    bool dinhDang = true;
+                    if (dongDau.Length != 4 ||
+                        !int.TryParse(dongDau[0], out testDinh) ||
+                        dongHai.Length != testDinh ||
+                        !int.TryParse(dongDau[1], out testCanh) ||
+                        cacDong.Length != testCanh + 2
+                        ) dinhDang = false;
+                    else
+                    {
+                        for (int i = 0; i < testCanh; i++)
+                        {
+                            string[] _dongCanh = cacDong[i + 2].Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                            if (_dongCanh.Length != 3 || !int.TryParse(_dongCanh[2], out test))
+                            {
+                                dinhDang = false;
+                                break;
+                            }
+                        }
+                    }
+                    if (!dinhDang)
+                    {
+                        MessageBox.Show("Lỗi định dạng.", "Lỗi đọc file", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                    
+                    dsDinh.Clear();
+                    dsCanh.Clear();
+                    lichSu.Clear();
+
+                    soDinh = Convert.ToInt32(dongDau[0]);
+                    for (int i = 0; i < soDinh; i++)
+                    {
+                        Dinh dinhMoi = new Dinh();
+                        dinhMoi.tenDinh = dongHai[i];
+                        dsDinh.Add(dinhMoi);
+                    }
+
+                    int soCanh = Convert.ToInt32(dongDau[1]);
+                    for (int i = 0; i < soCanh; i++)
+                    {
+                        string[] dongCanh = cacDong[i + 2].Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        Dinh dinh1 = dsDinh.FirstOrDefault(d => d.tenDinh == dongCanh[0]);
+                        Dinh dinh2 = dsDinh.FirstOrDefault(d => d.tenDinh == dongCanh[1]);
+                        Canh canhMoi = new Canh(dinh1, dinh2, Convert.ToInt32(dongCanh[2]));
+                        dsCanh.Add(canhMoi);
+                    }
+
+                    this.Text = Path.GetFileNameWithoutExtension(ofd.FileName);
+                    txtBoxTenDinh.Text = "";
+                    nUDChiPhi.Value = 0;
+                    txtBoxDuongDi.Text = "";
+                    txtBoxTongChiPhi.Text = "";
+                    lbSoDinhHienCo.Text = soDinh.ToString();
+                    CapNhapCbb();
+                    cbbDiemNguon.Text = dongDau[2];
+                    cbbDiemDich.Text = dongDau[3];
+                    TaiDuLieuDGV();
+                    tinhToanToaDoCacTram();
+                    pnlDoThi.Invalidate();
+                }
+            }
+        }
 
         private void nạpDữLiệuMẫuToolStripMenuItem_Click(object sender, EventArgs e)
         {
