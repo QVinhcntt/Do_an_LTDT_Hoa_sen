@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
+using System.Globalization;
 
 namespace LTDT_demo
 {
@@ -208,7 +209,7 @@ namespace LTDT_demo
             }
             Dinh dinh1 = dsDinh.FirstOrDefault(d => d.tenDinh == cbbDinhDau.Text);
             Dinh dinh2 = dsDinh.FirstOrDefault(d => d.tenDinh == cbbDinhCuoi.Text);
-            Canh canhMoi = new Canh(dinh1, dinh2, Convert.ToInt32(nUDChiPhi.Value));
+            Canh canhMoi = new Canh(dinh1, dinh2, nUDChiPhi.Value);
             dsCanh.Add(canhMoi);
             TaiDuLieuDGV();
             suThayDoi = true;
@@ -265,13 +266,13 @@ namespace LTDT_demo
                 cbbDinhDau.Focus();
                 return;
             }
-            if (canhCanSua.trongSo == Convert.ToInt32(nUDChiPhi.Value))
+            if (canhCanSua.trongSo == nUDChiPhi.Value)
             {
                 MessageBox.Show("Không có dữ liệu mới để thay đổi.", "Thông báo", MessageBoxButtons.OK);
                 nUDChiPhi.Focus();
                 return;
             }
-            canhCanSua.trongSo = Convert.ToInt32(nUDChiPhi.Value);
+            canhCanSua.trongSo = nUDChiPhi.Value;
             TaiDuLieuDGV();
             suThayDoi = true;
             capNhatTenForm();
@@ -462,7 +463,7 @@ namespace LTDT_demo
                 return;
             }
 
-            int tongChiPhi = kq.ChiPhi[dich];
+            decimal tongChiPhi = kq.ChiPhi[dich];
             string loTrinh = string.Join(" -> ", duongDi);
 
             MessageBox.Show(
@@ -534,7 +535,7 @@ namespace LTDT_demo
             var sbCanh = new System.Text.StringBuilder();
             foreach (var canh in dsCanh)
             {
-                sbCanh.Append(canh.dinhDau.tenDinh).Append("|").Append(canh.dinhCuoi.tenDinh).Append("|").Append(canh.trongSo).Append("\n");
+                sbCanh.Append(canh.dinhDau.tenDinh).Append("|").Append(canh.dinhCuoi.tenDinh).Append("|").Append(canh.trongSo.ToString(CultureInfo.InvariantCulture)).Append("\n");
             }
             string chuoiCanh = sbCanh.ToString();
             string chuoiCanLuu = dsDinh.Count().ToString() + "|" +
@@ -599,6 +600,16 @@ namespace LTDT_demo
             suThayDoi = false;
             capNhatTenForm();
         }
+        private struct DuLieuFileDoThi
+        {
+            public int SoDinh;
+            public int SoCanh;
+            public string Nguon;
+            public string Dich;
+            public List<string> TenDinh;
+            public List<(string Dau, string Cuoi, decimal TrongSo)> Canh;
+        }
+
         private void tsmiMoFile_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
@@ -606,85 +617,163 @@ namespace LTDT_demo
                 ofd.Title = "Chọn file muốn mở";
                 ofd.Filter = "Tệp văn bản (*.txt)|*.txt";
 
-                if (ofd.ShowDialog() == DialogResult.OK)
+                if (ofd.ShowDialog() != DialogResult.OK) return;
+
+                if (!DocVaKiemTraFileDoThi(ofd.FileName, out DuLieuFileDoThi duLieu, out string loi))
                 {
-                    string[] cacDong = File.ReadAllLines(ofd.FileName);
-                    string[] dongDau = cacDong[0].Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
-                    string[] dongHai = cacDong[1].Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
-
-                    //Kiểm tra file có hợp lệ, chuẩn định dạng hay chưa
-                    int testDinh, testCanh, test;
-                    bool dinhDang = true;
-                    if (dongDau.Length < 2 ||
-                        dongDau.Length > 4 ||
-                        !int.TryParse(dongDau[0], out testDinh) ||
-                        dongHai.Length != testDinh ||
-                        !int.TryParse(dongDau[1], out testCanh) ||
-                        cacDong.Length != testCanh + 2
-                        ) dinhDang = false;
-                    else
-                    {
-                        for (int i = 0; i < testCanh; i++)
-                        {
-                            string[] _dongCanh = cacDong[i + 2].Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
-                            if (_dongCanh.Length != 3 || !int.TryParse(_dongCanh[2], out test))
-                            {
-                                dinhDang = false;
-                                break;
-                            }
-                        }
-                    }
-                    if (!dinhDang)
-                    {
-                        MessageBox.Show("Lỗi định dạng. Hãy đảm bảo file của bạn có chuẩn cấu trúc:\n" +
-                            "- Dòng đầu gồm: n đỉnh, m cạnh, điểm nguồn, điểm đích\n" +
-                            "- Dòng thứ hai gồm: dãy tên đỉnh\n" +
-                            "- m dòng tiếp theo, mỗi dòng gồm: đỉnh đầu, đỉnh cuối, trọng số (số nguyên)\n" +
-                            "Mỗi thông số cách nhau bằng dấu |, n, m là số nguyên. Điểm nguồn và điểm đích phải tồn tại trong dãy tên đỉnh ở dòng thứ hai.", 
-                            "Lỗi đọc file", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-                    
-                    dsDinh.Clear();
-                    dsCanh.Clear();
-                    lichSu.Clear();
-
-                    soDinh = Convert.ToInt32(dongDau[0]);
-                    for (int i = 0; i < soDinh; i++)
-                    {
-                        Dinh dinhMoi = new Dinh();
-                        dinhMoi.tenDinh = dongHai[i];
-                        dsDinh.Add(dinhMoi);
-                    }
-
-                    int soCanh = Convert.ToInt32(dongDau[1]);
-                    for (int i = 0; i < soCanh; i++)
-                    {
-                        string[] dongCanh = cacDong[i + 2].Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
-                        Dinh dinh1 = dsDinh.FirstOrDefault(d => d.tenDinh == dongCanh[0]);
-                        Dinh dinh2 = dsDinh.FirstOrDefault(d => d.tenDinh == dongCanh[1]);
-                        Canh canhMoi = new Canh(dinh1, dinh2, Convert.ToInt32(dongCanh[2]));
-                        dsCanh.Add(canhMoi);
-                    }
-
-                    txtBoxTenDinh.Text = "";
-                    nUDChiPhi.Value = 0;
-                    txtBoxDuongDi.Text = "";
-                    txtBoxTongChiPhi.Text = "";
-                    lbSoDinhHienCo.Text = soDinh.ToString();
-                    CapNhapCbb();
-                    filePath = ofd.FileName;
-                    capNhatTenForm();
-                    if (dongDau.Length >= 3) cbbDiemNguon.Text = dongDau[2];
-                    if (dongDau.Length >= 4)
-                    {
-                        cbbDiemDich.Text = dongDau[3];
-                        tinhToanToaDoCacTram();
-                        pnlDoThi.Invalidate();
-                    }
-                    TaiDuLieuDGV();
+                    MessageBox.Show(loi, "Lỗi đọc file", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
+
+                dsDinh.Clear();
+                dsCanh.Clear();
+                lichSu.Clear();
+
+                soDinh = duLieu.SoDinh;
+                foreach (string ten in duLieu.TenDinh)
+                {
+                    dsDinh.Add(new Dinh { tenDinh = ten });
+                }
+
+                foreach (var c in duLieu.Canh)
+                {
+                    Dinh dinh1 = dsDinh.FirstOrDefault(d => d.tenDinh == c.Dau);
+                    Dinh dinh2 = dsDinh.FirstOrDefault(d => d.tenDinh == c.Cuoi);
+                    dsCanh.Add(new Canh(dinh1, dinh2, c.TrongSo));
+                }
+
+                txtBoxTenDinh.Text = "";
+                nUDChiPhi.Value = 0;
+                txtBoxDuongDi.Text = "";
+                txtBoxTongChiPhi.Text = "";
+                lbSoDinhHienCo.Text = soDinh.ToString();
+                CapNhapCbb();
+                filePath = ofd.FileName;
+                capNhatTenForm();
+
+                if (!string.IsNullOrEmpty(duLieu.Nguon)) cbbDiemNguon.Text = duLieu.Nguon;
+                if (!string.IsNullOrEmpty(duLieu.Dich))
+                {
+                    cbbDiemDich.Text = duLieu.Dich;
+                    tinhToanToaDoCacTram();
+                    pnlDoThi.Invalidate();
+                }
+                TaiDuLieuDGV();
             }
+        }
+
+        private bool DocVaKiemTraFileDoThi(string duongDan, out DuLieuFileDoThi ketQua, out string loi)
+        {
+            ketQua = new DuLieuFileDoThi
+            {
+                TenDinh = new List<string>(),
+                Canh = new List<(string, string, decimal)>()
+            };
+            loi = string.Empty;
+
+            string[] cacDong;
+            try
+            {
+                cacDong = File.ReadAllLines(duongDan)
+                    .Where(d => !string.IsNullOrWhiteSpace(d))
+                    .ToArray();
+            }
+            catch (Exception ex)
+            {
+                loi = $"Không đọc được file: {ex.Message}";
+                return false;
+            }
+
+            if (cacDong.Length < 2)
+            {
+                loi = "File thiếu dòng cấu hình hoặc dòng danh sách đỉnh.";
+                return false;
+            }
+
+            string[] dongDau = cacDong[0].Split('|').Select(s => s.Trim()).ToArray();
+            if (dongDau.Length < 2 || dongDau.Length > 4)
+            {
+                loi = "Dòng 1 phải có từ 2 đến 4 thông số (nDinh|mCanh|[nguon]|[dich]).";
+                return false;
+            }
+
+            if (!int.TryParse(dongDau[0], out int nDinh) || nDinh < 0)
+            {
+                loi = "Dòng 1: số đỉnh không hợp lệ.";
+                return false;
+            }
+
+            if (!int.TryParse(dongDau[1], out int mCanh) || mCanh < 0)
+            {
+                loi = "Dòng 1: số cạnh không hợp lệ.";
+                return false;
+            }
+
+            string[] dongHai = cacDong[1].Split('|').Select(s => s.Trim()).ToArray();
+            if (dongHai.Length != nDinh || dongHai.Any(string.IsNullOrWhiteSpace))
+            {
+                loi = "Dòng 2: số lượng hoặc tên đỉnh không khớp với n đỉnh ở dòng 1.";
+                return false;
+            }
+
+            const int maxTenDinh = 5;
+            if (dongHai.Any(t => t.Length > maxTenDinh || t.IndexOfAny(new[] { '|', ';' }) >= 0))
+            {
+                loi = $"Dòng 2: tên đỉnh tối đa {maxTenDinh} ký tự và không chứa '|' hoặc ';'.";
+                return false;
+            }
+
+            if (cacDong.Length != mCanh + 2)
+            {
+                loi = $"Số dòng dữ liệu không khớp: kỳ vọng {mCanh + 2} dòng, thực tế {cacDong.Length} dòng.";
+                return false;
+            }
+
+            var tapDinh = new HashSet<string>(dongHai, StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < mCanh; i++)
+            {
+                int dongHienTai = i + 3;
+                string[] parts = cacDong[i + 2].Split('|').Select(s => s.Trim()).ToArray();
+                if (parts.Length != 3)
+                {
+                    loi = $"Dòng {dongHienTai}: cạnh phải có đúng 3 cột (dau|cuoi|chiPhi).";
+                    return false;
+                }
+
+                if (!tapDinh.Contains(parts[0]) || !tapDinh.Contains(parts[1]))
+                {
+                    loi = $"Dòng {dongHienTai}: đỉnh đầu hoặc đỉnh cuối chưa tồn tại ở dòng 2.";
+                    return false;
+                }
+
+                if (!decimal.TryParse(parts[2], NumberStyles.Number, CultureInfo.InvariantCulture, out decimal ts))
+                {
+                    loi = $"Dòng {dongHienTai}: trọng số '{parts[2]}' không phải số decimal hợp lệ.";
+                    return false;
+                }
+
+                ketQua.Canh.Add((parts[0], parts[1], ts));
+            }
+
+            string nguon = dongDau.Length >= 3 ? dongDau[2] : "";
+            string dich = dongDau.Length >= 4 ? dongDau[3] : "";
+            if (!string.IsNullOrEmpty(nguon) && !tapDinh.Contains(nguon))
+            {
+                loi = $"Điểm nguồn '{nguon}' không tồn tại trong danh sách đỉnh.";
+                return false;
+            }
+            if (!string.IsNullOrEmpty(dich) && !tapDinh.Contains(dich))
+            {
+                loi = $"Điểm đích '{dich}' không tồn tại trong danh sách đỉnh.";
+                return false;
+            }
+
+            ketQua.SoDinh = nDinh;
+            ketQua.SoCanh = mCanh;
+            ketQua.Nguon = nguon;
+            ketQua.Dich = dich;
+            ketQua.TenDinh = dongHai.ToList();
+            return true;
         }
 
         private void nạpDữLiệuMẫuToolStripMenuItem_Click(object sender, EventArgs e)

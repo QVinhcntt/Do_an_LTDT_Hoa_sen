@@ -9,6 +9,6 @@ namespace LTDT_demo
     public class BuocFordBellman
     {
         public int BuocK { get; set; }
-        public Dictionary<string, (int? ChiPhi, string DinhTruoc)> TrangThai { get; set; } = new Dictionary<string, (int?, string)>();
+        public Dictionary<string, (decimal? ChiPhi, string DinhTruoc)> TrangThai { get; set; } = new Dictionary<string, (decimal?, string)>();
     }
 }

@@ -8,7 +8,7 @@ namespace LTDT_demo
     {
         public bool CoChuTrinhAm { get; set; }
         public string ThongBao { get; set; }
-        public Dictionary<string, int> ChiPhi { get; set; } = new Dictionary<string, int>();
+        public Dictionary<string, decimal> ChiPhi { get; set; } = new Dictionary<string, decimal>();
         public Dictionary<string, string> TruocDo { get; set; } = new Dictionary<string, string>();
         public List<BuocFordBellman> LichSu { get; set; } = new List<BuocFordBellman>();
 
@@ -16,7 +16,7 @@ namespace LTDT_demo
         {
             var duongDi = new List<string>();
             if (CoChuTrinhAm) return duongDi;
-            if (!ChiPhi.ContainsKey(dinhDich) || ChiPhi[dinhDich] == int.MaxValue) return duongDi;
+            if (!ChiPhi.ContainsKey(dinhDich) || ChiPhi[dinhDich] == decimal.MaxValue) return duongDi;
 
             var daTham = new HashSet<string>();
             string hienTai = dinhDich;
@@ -62,8 +62,8 @@ namespace LTDT_demo
                 return ketQua;
             }
 
-            const int VO_CUC = int.MaxValue;
-            var dist = new Dictionary<string, int>();
+            const decimal VO_CUC = decimal.MaxValue;
+            var dist = new Dictionary<string, decimal>();
             var parent = new Dictionary<string, string>();
 
             foreach (var ten in tenHopLe)
@@ -89,10 +89,18 @@ namespace LTDT_demo
                     if (!dist.ContainsKey(u) || !dist.ContainsKey(v)) continue;
                     if (dist[u] == VO_CUC) continue;
 
-                    long chiPhiMoi = (long)dist[u] + canh.trongSo;
+                    decimal chiPhiMoi;
+                    try
+                    {
+                        chiPhiMoi = checked(dist[u] + canh.trongSo);
+                    }
+                    catch (OverflowException)
+                    {
+                        continue;
+                    }
                     if (chiPhiMoi < dist[v])
                     {
-                        dist[v] = (int)chiPhiMoi;
+                        dist[v] = (decimal)chiPhiMoi;
                         parent[v] = u;
                         coThayDoi = true;
                     }
@@ -131,19 +139,19 @@ namespace LTDT_demo
         private static BuocFordBellman TaoBuoc(
             int buocK,
             List<string> dsTen,
-            Dictionary<string, int> dist,
+            Dictionary<string, decimal> dist,
             Dictionary<string, string> parent,
-            int voCuc)
+            decimal voCuc)
         {
             var buoc = new BuocFordBellman
             {
                 BuocK = buocK,
-                TrangThai = new Dictionary<string, (int?, string)>()
+                TrangThai = new Dictionary<string, (decimal?, string)>()
             };
 
             foreach (var ten in dsTen)
             {
-                int? cp = dist[ten] == voCuc ? (int?)null : dist[ten];
+                decimal? cp = dist[ten] == voCuc ? (decimal?)null : dist[ten];
                 buoc.TrangThai[ten] = (cp, parent[ten]);
             }
 

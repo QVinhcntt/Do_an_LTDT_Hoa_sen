@@ -10,8 +10,8 @@ namespace LTDT_demo
     {
         public Dinh dinhDau { get; set; }
         public Dinh dinhCuoi { get; set; }
-        public int trongSo { get; set; }
-        public Canh(Dinh dd, Dinh dc, int ts)
+        public decimal trongSo { get; set; }
+        public Canh(Dinh dd, Dinh dc, decimal ts)
         {
             dinhDau = dd;
             dinhCuoi = dc;

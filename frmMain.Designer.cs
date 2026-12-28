@@ -356,6 +356,8 @@ namespace LTDT_demo
             0,
             -2147483648});
             this.nUDChiPhi.Name = "nUDChiPhi";
+            this.nUDChiPhi.DecimalPlaces = 4;
+            this.nUDChiPhi.Increment = new decimal(new int[] { 1, 0, 0, 262144 }); // 0.0001
             this.nUDChiPhi.Size = new System.Drawing.Size(121, 26);
             this.nUDChiPhi.TabIndex = 2;
             // 
