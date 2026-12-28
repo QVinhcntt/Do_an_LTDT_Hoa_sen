@@ -35,7 +35,7 @@ namespace LTDT_demo
             this.tsmiTaoFileMoi = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiMoFile = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiLuuFile = new System.Windows.Forms.ToolStripMenuItem();
-            this.xuấtFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiLuuNhu = new System.Windows.Forms.ToolStripMenuItem();
             this.thoátToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.trợGiúpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hướngDẫnSửDụngToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -94,6 +94,7 @@ namespace LTDT_demo
             // 
             // menuStrip1
             // 
+            this.menuStrip1.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.càiĐặtToolStripMenuItem,
@@ -101,7 +102,7 @@ namespace LTDT_demo
             this.nạpDữLiệuMẫuToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1158, 30);
+            this.menuStrip1.Size = new System.Drawing.Size(1158, 28);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -111,20 +112,19 @@ namespace LTDT_demo
             this.tsmiTaoFileMoi,
             this.tsmiMoFile,
             this.tsmiLuuFile,
-            this.xuấtFileToolStripMenuItem,
+            this.tsmiLuuNhu,
             this.thoátToolStripMenuItem});
             this.càiĐặtToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.wrench;
             this.càiĐặtToolStripMenuItem.Name = "càiĐặtToolStripMenuItem";
-            this.càiĐặtToolStripMenuItem.Size = new System.Drawing.Size(90, 26);
+            this.càiĐặtToolStripMenuItem.Size = new System.Drawing.Size(88, 24);
             this.càiĐặtToolStripMenuItem.Text = "Cài đặt";
             // 
             // tsmiTaoFileMoi
             // 
             this.tsmiTaoFileMoi.Image = global::LTDT_demo.Properties.Resources.add;
             this.tsmiTaoFileMoi.Name = "tsmiTaoFileMoi";
-            this.tsmiTaoFileMoi.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-            | System.Windows.Forms.Keys.T)));
-            this.tsmiTaoFileMoi.Size = new System.Drawing.Size(262, 26);
+            this.tsmiTaoFileMoi.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.T)));
+            this.tsmiTaoFileMoi.Size = new System.Drawing.Size(224, 26);
             this.tsmiTaoFileMoi.Text = "Tạo file mới";
             this.tsmiTaoFileMoi.Click += new System.EventHandler(this.tsmiTaoFileMoi_Click);
             // 
@@ -132,9 +132,8 @@ namespace LTDT_demo
             // 
             this.tsmiMoFile.Image = global::LTDT_demo.Properties.Resources.open;
             this.tsmiMoFile.Name = "tsmiMoFile";
-            this.tsmiMoFile.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-            | System.Windows.Forms.Keys.M)));
-            this.tsmiMoFile.Size = new System.Drawing.Size(262, 26);
+            this.tsmiMoFile.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.M)));
+            this.tsmiMoFile.Size = new System.Drawing.Size(224, 26);
             this.tsmiMoFile.Text = "Mở file";
             this.tsmiMoFile.Click += new System.EventHandler(this.tsmiMoFile_Click);
             // 
@@ -142,18 +141,19 @@ namespace LTDT_demo
             // 
             this.tsmiLuuFile.Image = global::LTDT_demo.Properties.Resources.save_file;
             this.tsmiLuuFile.Name = "tsmiLuuFile";
-            this.tsmiLuuFile.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.L)));
-            this.tsmiLuuFile.Size = new System.Drawing.Size(262, 26);
+            this.tsmiLuuFile.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
+            this.tsmiLuuFile.Size = new System.Drawing.Size(224, 26);
             this.tsmiLuuFile.Text = "Lưu file";
             this.tsmiLuuFile.Click += new System.EventHandler(this.tsmiLuuFile_Click);
             // 
-            // xuấtFileToolStripMenuItem
+            // tsmiLuuNhu
             // 
-            this.xuấtFileToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.export_file;
-            this.xuấtFileToolStripMenuItem.Name = "xuấtFileToolStripMenuItem";
-            this.xuấtFileToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.X)));
-            this.xuấtFileToolStripMenuItem.Size = new System.Drawing.Size(262, 26);
-            this.xuấtFileToolStripMenuItem.Text = "Xuất file";
+            this.tsmiLuuNhu.Image = global::LTDT_demo.Properties.Resources.save_as;
+            this.tsmiLuuNhu.Name = "tsmiLuuNhu";
+            this.tsmiLuuNhu.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.N)));
+            this.tsmiLuuNhu.Size = new System.Drawing.Size(224, 26);
+            this.tsmiLuuNhu.Text = "Lưu như...";
+            this.tsmiLuuNhu.Click += new System.EventHandler(this.tsmiLuuNhu_Click);
             // 
             // thoátToolStripMenuItem
             // 
@@ -161,7 +161,7 @@ namespace LTDT_demo
             this.thoátToolStripMenuItem.Name = "thoátToolStripMenuItem";
             this.thoátToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt) 
             | System.Windows.Forms.Keys.T)));
-            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(262, 26);
+            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.thoátToolStripMenuItem.Text = "Thoát";
             this.thoátToolStripMenuItem.Click += new System.EventHandler(this.thoátToolStripMenuItem_Click);
             // 
@@ -172,16 +172,15 @@ namespace LTDT_demo
             this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem});
             this.trợGiúpToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.help;
             this.trợGiúpToolStripMenuItem.Name = "trợGiúpToolStripMenuItem";
-            this.trợGiúpToolStripMenuItem.Size = new System.Drawing.Size(98, 26);
+            this.trợGiúpToolStripMenuItem.Size = new System.Drawing.Size(96, 24);
             this.trợGiúpToolStripMenuItem.Text = "Trợ giúp";
             // 
             // hướngDẫnSửDụngToolStripMenuItem
             // 
             this.hướngDẫnSửDụngToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.refer_to_manual;
             this.hướngDẫnSửDụngToolStripMenuItem.Name = "hướngDẫnSửDụngToolStripMenuItem";
-            this.hướngDẫnSửDụngToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt) 
-            | System.Windows.Forms.Keys.H)));
-            this.hướngDẫnSửDụngToolStripMenuItem.Size = new System.Drawing.Size(403, 26);
+            this.hướngDẫnSửDụngToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.H)));
+            this.hướngDẫnSửDụngToolStripMenuItem.Size = new System.Drawing.Size(360, 26);
             this.hướngDẫnSửDụngToolStripMenuItem.Text = "Hướng dẫn sử dụng";
             this.hướngDẫnSửDụngToolStripMenuItem.Click += new System.EventHandler(this.hướngDẫnSửDụngToolStripMenuItem_Click);
             // 
@@ -189,9 +188,8 @@ namespace LTDT_demo
             // 
             this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.info;
             this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Name = "giớiThiệuThuậtToánFordBellmanToolStripMenuItem";
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt) 
-            | System.Windows.Forms.Keys.G)));
-            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Size = new System.Drawing.Size(403, 26);
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.G)));
+            this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Size = new System.Drawing.Size(360, 26);
             this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Text = "Giới thiệu thuật toán Ford-Bellman";
             this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem.Click += new System.EventHandler(this.giớiThiệuThuậtToánFordBellmanToolStripMenuItem_Click);
             // 
@@ -199,7 +197,7 @@ namespace LTDT_demo
             // 
             this.nạpDữLiệuMẫuToolStripMenuItem.Image = global::LTDT_demo.Properties.Resources.import_database;
             this.nạpDữLiệuMẫuToolStripMenuItem.Name = "nạpDữLiệuMẫuToolStripMenuItem";
-            this.nạpDữLiệuMẫuToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
+            this.nạpDữLiệuMẫuToolStripMenuItem.Size = new System.Drawing.Size(149, 24);
             this.nạpDữLiệuMẫuToolStripMenuItem.Text = "Nạp dữ liệu mẫu";
             this.nạpDữLiệuMẫuToolStripMenuItem.Click += new System.EventHandler(this.nạpDữLiệuMẫuToolStripMenuItem_Click);
             // 
@@ -407,6 +405,7 @@ namespace LTDT_demo
             this.cbbDiemDich.Name = "cbbDiemDich";
             this.cbbDiemDich.Size = new System.Drawing.Size(121, 26);
             this.cbbDiemDich.TabIndex = 2;
+            this.cbbDiemDich.SelectedIndexChanged += new System.EventHandler(this.cbbDiemDich_SelectedIndexChanged);
             // 
             // cbbDiemNguon
             // 
@@ -415,6 +414,7 @@ namespace LTDT_demo
             this.cbbDiemNguon.Name = "cbbDiemNguon";
             this.cbbDiemNguon.Size = new System.Drawing.Size(121, 26);
             this.cbbDiemNguon.TabIndex = 1;
+            this.cbbDiemNguon.SelectedIndexChanged += new System.EventHandler(this.cbbDiemNguon_SelectedIndexChanged);
             // 
             // lbSoDinhHienCo
             // 
@@ -443,6 +443,7 @@ namespace LTDT_demo
             // txtBoxTenDinh
             // 
             this.txtBoxTenDinh.Location = new System.Drawing.Point(104, 126);
+            this.txtBoxTenDinh.MaxLength = 5;
             this.txtBoxTenDinh.Name = "txtBoxTenDinh";
             this.txtBoxTenDinh.Size = new System.Drawing.Size(100, 26);
             this.txtBoxTenDinh.TabIndex = 3;
@@ -662,6 +663,7 @@ namespace LTDT_demo
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "frmMain";
             this.Text = "Untitled";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmMain_FormClosing);
             this.Load += new System.EventHandler(this.frmMain_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
@@ -701,7 +703,7 @@ namespace LTDT_demo
         private System.Windows.Forms.NumericUpDown nUDChiPhi;
         private System.Windows.Forms.ToolStripMenuItem tsmiMoFile;
         private System.Windows.Forms.ToolStripMenuItem tsmiLuuFile;
-        private System.Windows.Forms.ToolStripMenuItem xuấtFileToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem tsmiLuuNhu;
         private System.Windows.Forms.ToolStripMenuItem thoátToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem hướngDẫnSửDụngToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem giớiThiệuThuậtToánFordBellmanToolStripMenuItem;
