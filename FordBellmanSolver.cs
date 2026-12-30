@@ -16,12 +16,13 @@ namespace LTDT_demo
         {
             var duongDi = new List<string>();
             if (CoChuTrinhAm) return duongDi;
-            if (!ChiPhi.ContainsKey(dinhDich) || ChiPhi[dinhDich] == decimal.MaxValue) return duongDi;
+            if (!ChiPhi.TryGetValue(dinhDich, out decimal chiPhiDich) || chiPhiDich == decimal.MaxValue)
+                return duongDi;
 
             var daTham = new HashSet<string>();
             string hienTai = dinhDich;
 
-            while (hienTai != null)
+            while (!string.IsNullOrEmpty(hienTai))
             {
                 if (!daTham.Add(hienTai)) break;
                 duongDi.Add(hienTai);
@@ -37,6 +38,8 @@ namespace LTDT_demo
 
     public static class FordBellmanSolver
     {
+        private const decimal VO_CUC = 1_000_000_000_000m;
+
         public static KetQuaFordBellman TinhDuongDiNganNhat(
             List<Dinh> danhSachDinh,
             List<Canh> danhSachCanh,
@@ -50,98 +53,111 @@ namespace LTDT_demo
                 return ketQua;
             }
 
-            var tenHopLe = danhSachDinh
-                .Where(d => d != null && !string.IsNullOrWhiteSpace(d.tenDinh))
-                .Select(d => d.tenDinh)
+            string[] dinh = danhSachDinh
+                .Where(tram => tram != null && !string.IsNullOrWhiteSpace(tram.tenDinh))
+                .Select(tram => tram.tenDinh.Trim())
                 .Distinct()
-                .ToList();
+                .ToArray();
 
-            if (!tenHopLe.Contains(tenDinhNguon))
+            int n = dinh.Length;
+            int s = Array.IndexOf(dinh, tenDinhNguon?.Trim());
+            if (s < 0)
             {
                 ketQua.ThongBao = $"Không tìm thấy trạm nguồn '{tenDinhNguon}'.";
                 return ketQua;
             }
 
-            const decimal VO_CUC = decimal.MaxValue;
-            var dist = new Dictionary<string, decimal>();
-            var parent = new Dictionary<string, string>();
-
-            foreach (var ten in tenHopLe)
+            // 1. Xây ma trận trọng số c[u, v] (đơn đồ thị có hướng)
+            decimal[,] c = new decimal[n, n];
+            for (int u = 0; u < n; u++)
             {
-                dist[ten] = VO_CUC;
-                parent[ten] = null;
+                for (int v = 0; v < n; v++)
+                    c[u, v] = (u == v) ? 0m : VO_CUC;
             }
-            dist[tenDinhNguon] = 0;
-            ketQua.LichSu.Add(TaoBuoc(0, tenHopLe, dist, parent, VO_CUC));
 
-            int soDinh = tenHopLe.Count;
-
-            for (int i = 0; i < soDinh - 1; i++)
+            if (danhSachCanh != null)
             {
-                bool coThayDoi = false;
-
                 foreach (var canh in danhSachCanh)
                 {
                     if (canh?.dinhDau == null || canh?.dinhCuoi == null) continue;
+                    int u = Array.IndexOf(dinh, canh.dinhDau.tenDinh);
+                    int v = Array.IndexOf(dinh, canh.dinhCuoi.tenDinh);
+                    if (u >= 0 && v >= 0)
+                        c[u, v] = canh.trongSo;
+                }
+            }
 
-                    string u = canh.dinhDau.tenDinh;
-                    string v = canh.dinhCuoi.tenDinh;
-                    if (!dist.ContainsKey(u) || !dist.ContainsKey(v)) continue;
-                    if (dist[u] == VO_CUC) continue;
+            // 2. Khởi tạo mảng khoảng cách d[] và mảng truy vết trace[]
+            decimal[] d = new decimal[n];
+            int[] trace = new int[n];
+            for (int i = 0; i < n; i++)
+            {
+                d[i] = VO_CUC;
+                trace[i] = -1;
+            }
+            d[s] = 0m;
 
-                    decimal chiPhiMoi;
-                    try
+            ketQua.LichSu.Add(TaoBuoc(0, dinh, d, trace));
+
+            // 3. Lặp tối đa (n - 1) lần cập nhật nhãn d[v]
+            for (int buoc = 1; buoc <= n - 1; buoc++)
+            {
+                bool coDoi = false;
+
+                for (int u = 0; u < n; u++)
+                {
+                    if (d[u] >= VO_CUC / 2) continue;
+
+                    for (int v = 0; v < n; v++)
                     {
-                        chiPhiMoi = checked(dist[u] + canh.trongSo);
-                    }
-                    catch (OverflowException)
-                    {
-                        continue;
-                    }
-                    if (chiPhiMoi < dist[v])
-                    {
-                        dist[v] = (decimal)chiPhiMoi;
-                        parent[v] = u;
-                        coThayDoi = true;
+                        if (c[u, v] >= VO_CUC / 2) continue;
+
+                        decimal chiPhiMoi = d[u] + c[u, v];
+                        if (chiPhiMoi < d[v])
+                        {
+                            d[v] = chiPhiMoi;
+                            trace[v] = u;
+                            coDoi = true;
+                        }
                     }
                 }
 
-                ketQua.LichSu.Add(TaoBuoc(i + 1, tenHopLe, dist, parent, VO_CUC));
-                if (!coThayDoi) break;
+                ketQua.LichSu.Add(TaoBuoc(buoc, dinh, d, trace));
+                if (!coDoi) break;
             }
 
-            foreach (var canh in danhSachCanh)
+            // 4. Kiểm tra chu trình âm (thêm 1 lượt)
+            for (int u = 0; u < n; u++)
             {
-                if (canh?.dinhDau == null || canh?.dinhCuoi == null) continue;
-
-                string u = canh.dinhDau.tenDinh;
-                string v = canh.dinhCuoi.tenDinh;
-                if (!dist.ContainsKey(u) || !dist.ContainsKey(v)) continue;
-                if (dist[u] == VO_CUC) continue;
-
-                if ((long)dist[u] + canh.trongSo < dist[v])
+                if (d[u] >= VO_CUC / 2) continue;
+                for (int v = 0; v < n; v++)
                 {
-                    ketQua.CoChuTrinhAm = true;
-                    ketQua.ThongBao = "Phát hiện chu trình âm trong mạng điện — không tồn tại đường đi tối ưu cố định.";
-                    ketQua.ChiPhi = dist;
-                    ketQua.TruocDo = parent;
-                    return ketQua;
+                    if (c[u, v] < VO_CUC / 2 && d[u] + c[u, v] < d[v])
+                    {
+                        ketQua.CoChuTrinhAm = true;
+                        ketQua.ThongBao = "Phát hiện chu trình âm trong mạng điện — không tồn tại đường đi tối ưu cố định.";
+                        GanKetQuaDictionary(ketQua, dinh, d, trace);
+                        return ketQua;
+                    }
                 }
             }
 
             ketQua.CoChuTrinhAm = false;
             ketQua.ThongBao = "Tính toán hoàn tất.";
-            ketQua.ChiPhi = dist;
-            ketQua.TruocDo = parent;
+            GanKetQuaDictionary(ketQua, dinh, d, trace);
             return ketQua;
         }
 
-        private static BuocFordBellman TaoBuoc(
-            int buocK,
-            List<string> dsTen,
-            Dictionary<string, decimal> dist,
-            Dictionary<string, string> parent,
-            decimal voCuc)
+        private static void GanKetQuaDictionary(KetQuaFordBellman ketQua, string[] dinh, decimal[] d, int[] trace)
+        {
+            for (int i = 0; i < dinh.Length; i++)
+            {
+                ketQua.ChiPhi[dinh[i]] = d[i] >= VO_CUC / 2 ? decimal.MaxValue : d[i];
+                ketQua.TruocDo[dinh[i]] = trace[i] >= 0 ? dinh[trace[i]] : null;
+            }
+        }
+
+        private static BuocFordBellman TaoBuoc(int buocK, string[] dinh, decimal[] d, int[] trace)
         {
             var buoc = new BuocFordBellman
             {
@@ -149,10 +165,11 @@ namespace LTDT_demo
                 TrangThai = new Dictionary<string, (decimal?, string)>()
             };
 
-            foreach (var ten in dsTen)
+            for (int i = 0; i < dinh.Length; i++)
             {
-                decimal? cp = dist[ten] == voCuc ? (decimal?)null : dist[ten];
-                buoc.TrangThai[ten] = (cp, parent[ten]);
+                decimal? cp = d[i] >= VO_CUC / 2 ? (decimal?)null : d[i];
+                string truoc = trace[i] >= 0 ? dinh[trace[i]] : null;
+                buoc.TrangThai[dinh[i]] = (cp, truoc);
             }
 
             return buoc;
